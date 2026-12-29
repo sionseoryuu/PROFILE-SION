@@ -129,7 +129,7 @@ export default async function Home() {
                 </div>
               </section>
 
-              <section id="character" className="chapter-section chapter-gallery">
+              <section id="character" className="chapter-section chapter-gallery-bleed">
                 <div className="chapter-container">
                   <FantasySectionHeader
                     chapter="Chapter 02"
@@ -138,8 +138,8 @@ export default async function Home() {
                     titleAccent="Expressions"
                     subtitle="Official artwork, portraits, and miniature moments from Sion's universe."
                   />
-                  <ArtworkGallery items={galleryItems} />
                 </div>
+                <ArtworkGallery items={galleryItems} />
               </section>
             </Fragment>
           );

@@ -3,21 +3,19 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/* ── the curved row ──────────────────────────────────────────────
- * Scroll Tilted Grid turned on its side, with the tilt drawn as a curve.
- * One row of images streams from right to left around the inside of a
- * cylinder. The centre faces you flat, the ends bend toward you so each
- * end image curves along its length, and the ends fade into the page.
+/* ── interactive curved cylinder row ───────────────────────────────
+ * Renders one row of images around the inside of a cylinder.
+ * Supports smooth auto-flow AND interactive left/right drag/swipe
+ * (pointer events on desktop & mobile). Zero border, edge-to-edge.
  * ─────────────────────────────────────────────────────────────── */
 
 const SLICES = 16;
 const CAMERA = 1.6;
+const MAX_WIDTH = 55;
 
 function arc(bend: number) {
   return (CAMERA - 1 + Math.cos(bend)) / (2 * CAMERA * Math.sin(bend));
 }
-
-const MAX_WIDTH = 55;
 
 function measure(
   width: number,
@@ -63,6 +61,7 @@ export type TiltedGridHeroProps = {
   axis?: number;
   curve?: number;
   fade?: number;
+  onImageClick?: (index: number) => void;
   children?: React.ReactNode;
   className?: string;
 };
@@ -70,12 +69,13 @@ export type TiltedGridHeroProps = {
 export function TiltedGridHero({
   images,
   speed = 4,
-  tileHeight = 26,
-  aspectRatio = 16 / 9,
-  gap = 6,
-  axis = 56,
-  curve = 80,
-  fade = 12,
+  tileHeight = 52,
+  aspectRatio = 4 / 3,
+  gap = 7,
+  axis = 50,
+  curve = 78,
+  fade = 10,
+  onImageClick,
   children,
   className,
   ...props
@@ -86,10 +86,17 @@ export function TiltedGridHero({
   const tile = `tgh-t-${id}`;
   const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
 
-  const [layout, setLayout] = React.useState<ReturnType<typeof measure> | null>(
-    null,
-  );
+  const [layout, setLayout] = React.useState<ReturnType<typeof measure> | null>(null);
   const [shown, setShown] = React.useState<Record<number, number>>({});
+  const [dragOffsetSec, setDragOffsetSec] = React.useState(0);
+  const [isDragging, setIsDragging] = React.useState(false);
+
+  const dragState = React.useRef<{ active: boolean; startX: number; moved: boolean; startOffset: number }>({
+    active: false,
+    startX: 0,
+    moved: false,
+    startOffset: 0,
+  });
 
   React.useEffect(() => {
     const el = ref.current;
@@ -114,7 +121,7 @@ export function TiltedGridHero({
   }, [images]);
 
   const { columns, sweep, unit, limit } =
-    layout ?? measure(1200, 560, tileHeight, aspectRatio, gap, bend);
+    layout ?? measure(1200, 480, tileHeight, aspectRatio, gap, bend);
 
   const u = (n: number) =>
     `calc(${+n.toFixed(4)} * min(${tileHeight}cqh, ${+(
@@ -140,18 +147,50 @@ export function TiltedGridHero({
     100 - fade
   }%,transparent)`;
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragState.current = {
+      active: true,
+      startX: e.clientX,
+      moved: false,
+      startOffset: dragOffsetSec,
+    };
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active) return;
+    const dx = e.clientX - dragState.current.startX;
+    if (Math.abs(dx) > 6) dragState.current.moved = true;
+    // Map horizontal pixels dragged to time offset along the cylinder animation
+    const secDelta = -(dx / 90) * speed;
+    setDragOffsetSec(dragState.current.startOffset + secDelta);
+  };
+
+  const handlePointerUp = () => {
+    dragState.current.active = false;
+    setIsDragging(false);
+  };
+
   return (
     <div
       ref={ref}
-      className={cn("relative overflow-hidden", className)}
+      className={cn(
+        "relative overflow-hidden select-none touch-pan-y",
+        isDragging ? "cursor-grabbing" : "cursor-grab",
+        className,
+      )}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       {...props}
       style={{ containerType: "size", ...props.style }}
     >
       <style>{css}</style>
 
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        className="absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: layout ? 1 : 0,
           perspective: `${+(r * CAMERA).toFixed(3)}cqw`,
@@ -162,7 +201,8 @@ export function TiltedGridHero({
       >
         {Array.from({ length: columns }, (_, t) => {
           const first = columns - 1 - t;
-          const img = images[(shown[t] ?? first) % Math.max(images.length, 1)];
+          const imgIdx = (shown[t] ?? first) % Math.max(images.length, 1);
+          const img = images[imgIdx];
           return (
             <div
               key={t}
@@ -173,7 +213,13 @@ export function TiltedGridHero({
                 width: u(aspectRatio),
                 height: u(1),
                 transformStyle: "preserve-3d",
-                animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
+                animation: `${orbit} ${duration}s linear ${-t * speed - dragOffsetSec}s infinite`,
+                animationPlayState: isDragging ? "paused" : "running",
+              }}
+              onClick={() => {
+                if (!dragState.current.moved && onImageClick) {
+                  onImageClick(imgIdx);
+                }
               }}
               onAnimationIteration={(e) => {
                 const lap = Math.round(e.elapsedTime / duration);

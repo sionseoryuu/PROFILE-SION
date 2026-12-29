@@ -26,7 +26,7 @@ export default function ArtworkGallery({ items }: { items: Item[] }) {
     setActiveIndex((prev) => (prev + delta + total) % total);
   };
 
-  const openLightbox = (idx = activeIndex) => {
+  const openLightbox = (idx: number) => {
     setActiveIndex(idx);
     setLightboxOpen(true);
     dialogRef.current?.showModal();
@@ -37,73 +37,23 @@ export default function ArtworkGallery({ items }: { items: Item[] }) {
     setLightboxOpen(false);
   };
 
-  if (total === 0) {
-    return (
-      <div className="empty-archive ornamental-card">
-        <span className="rune" aria-hidden="true">◇</span>
-        <p>Official artworks will appear here soon.</p>
-      </div>
-    );
-  }
+  if (total === 0) return null;
 
   return (
-    <div className="rpg-curved-gallery-wrap">
-      {/* Curved 3D Cylinder Photo Frame (TiltedGridHero) */}
+    <div className="rpg-curved-gallery-bleed">
       <TiltedGridHero
         images={images}
         speed={4.5}
-        tileHeight={42}
+        tileHeight={56}
         aspectRatio={4 / 3}
-        gap={7}
-        axis={52}
+        gap={6}
+        axis={50}
         curve={78}
-        fade={14}
-        className="rpg-tilted-frame"
-      >
-        <div
-          className="rpg-tilted-bg"
-          aria-hidden="true"
-          style={{ backgroundImage: "url(/images/rpg-journal-bg.jpg)" }}
-        />
-        <div className="rpg-tilted-vignette" aria-hidden="true" />
+        fade={10}
+        onImageClick={openLightbox}
+        className="rpg-tilted-clean"
+      />
 
-        <div className="rpg-tilted-overlay">
-          <div className="tilted-top-copy">
-            <span className="meta">◆ Interactive 3D Memory Reel ◆</span>
-            <p className="tilted-lead">
-              Every frame curves through Sion&apos;s archive — brought into focus at the center.
-            </p>
-          </div>
-
-          <div className="tilted-bottom-bar">
-            <button
-              type="button"
-              className="btn-rpg solid sm morph-btn"
-              onClick={() => openLightbox(activeIndex)}
-            >
-              Inspect Full Artwork ◇
-            </button>
-          </div>
-        </div>
-      </TiltedGridHero>
-
-      {/* Subtle Quick Selector Pills beneath the 3D cylinder */}
-      <div className="curved-selector-row" role="tablist" aria-label="Select artwork to inspect">
-        {items.map((art, i) => (
-          <button
-            key={art.id ?? art.image_url}
-            type="button"
-            role="tab"
-            aria-selected={i === activeIndex}
-            className={`filter-pill ${i === activeIndex ? "is-active" : ""}`}
-            onClick={() => openLightbox(i)}
-          >
-            {String(i + 1).padStart(2, "0")} · {art.title}
-          </button>
-        ))}
-      </div>
-
-      {/* Fullscreen Lightbox with keyboard & swipe support */}
       <dialog
         ref={dialogRef}
         className="lightbox-dialog"

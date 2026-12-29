@@ -2542,3 +2542,33 @@ html {
   justify-content: center;
   gap: 0.55rem;
 }
+
+/* ============ CLEAN EDGE-TO-EDGE PORTRAITS & EXPRESSIONS ============ */
+.chapter-gallery-bleed {
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.chapter-gallery-bleed > .chapter-container {
+  padding-inline: 6vw;
+}
+
+.rpg-curved-gallery-bleed {
+  width: 100vw;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.rpg-tilted-clean {
+  height: clamp(19rem, 48svh, 30rem);
+  width: 100%;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
