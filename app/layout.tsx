@@ -7,7 +7,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], v
 const sans = Inter({ subsets: ["latin"], variable: "--f-sans" });
 
 export const metadata = {
-  title: { default: "Sion Seoryu", template: "%s | Sion Seoryu" },
+  title: { default: "Sion Seoryuu", template: "%s | Sion Seoryuu" },
   description: "A little universe, created by Sion.",
 };
 
@@ -20,12 +20,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <header>
-          <Link href="/" className="mark">Sion Seoryu</Link>
+          <Link href="/" className="mark">Sion Seoryuu</Link>
           <details><summary>Menu</summary><nav>{links}</nav></details>
           <nav className="desk">{links}</nav>
         </header>
         <main>{children}</main>
-        <footer>A little universe, created by Sion. © {new Date().getFullYear()}</footer>
+        <footer>A little universe, created by Sion. © {new Date().getFullYear()}<br /><a href="mailto:sionseoryu@gmail.com">sionseoryu@gmail.com</a></footer>
       </body>
     </html>
   );

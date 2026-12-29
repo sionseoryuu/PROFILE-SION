@@ -1,4 +1,4 @@
-# Sion Seoryu (tahap fondasi)
+# Sion Seoryuu (tahap fondasi)
 
 ## Sudah ada
 Beranda, halaman About/Portfolio/Activities/Merch/Support/Connect (membaca Supabase), 404, design token, skema database + RLS.
