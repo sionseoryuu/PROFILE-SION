@@ -53,7 +53,7 @@ export default async function Home() {
           "A little universe, where stories, creativity, and imagination come together."
         }
         primaryButtonLabel={homeSettings.button || "Explore the Universe"}
-        heroBackground={homeSettings.hero_bg || "/images/fantasy-hero-bg.jpg"}
+        heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.jpg"}
         characterImage={homeSettings.hero_character || "/images/sion-hero.png"}
       />
 

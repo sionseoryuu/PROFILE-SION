@@ -16,7 +16,7 @@ export default function CinematicHero({
   headline,
   bio,
   primaryButtonLabel,
-  heroBackground = "/images/fantasy-hero-bg.jpg",
+  heroBackground = "/images/rpg-desk-banner.jpg",
   characterImage = "/images/sion-hero.png",
 }: CinematicHeroProps) {
   const [offsetY, setOffsetY] = useState(0);
@@ -42,10 +42,10 @@ export default function CinematicHero({
 
   return (
     <section id="top" className="hero-stage" aria-label="Welcome to Sion Seoryu Universe">
-      {/* Layer 1: Full-width cinematic dark brown fantasy environment */}
+      {/* Layer 1: New bespoke RPG Desk & Sunlit Archive background */}
       <div
         className="hero-bg-layer"
-        style={{ transform: `translate3d(0, ${offsetY * 0.22}px, 0) scale(1.04)` }}
+        style={{ transform: `translate3d(0, ${offsetY * 0.2}px, 0) scale(1.04)` }}
       >
         <img
           src={heroBackground}
@@ -60,7 +60,7 @@ export default function CinematicHero({
       {/* Layer 3: Subtle floating golden dust particles */}
       <AmbientParticles className="hero-particles" />
 
-      {/* Ornamental top/bottom border accents */}
+      {/* Ornamental RPG window frame */}
       <div className="hero-frame-border" aria-hidden="true">
         <span className="hf-corner tl" />
         <span className="hf-corner tr" />
@@ -70,8 +70,8 @@ export default function CinematicHero({
 
       {/* Main Hero Grid: Typography left/front, Official Sion character right */}
       <div className="hero-inner">
-        {/* Layer 5: Oversized Editorial Hero Typography (Exclusive to Hero) */}
-        <div className="hero-copy">
+        {/* Layer 5: Oversized Editorial Hero Typography with smooth morph reveal */}
+        <div className="hero-copy hero-morph-in">
           <p className="hero-eyebrow">
             <span className="rune" aria-hidden="true">◆</span> {tagline} <span className="rune" aria-hidden="true">◆</span>
           </p>
@@ -82,25 +82,25 @@ export default function CinematicHero({
           </h1>
           <p className="hero-desc">{bio}</p>
           <div className="hero-cta-row">
-            <a className="btn-rpg solid" href="#about">
+            <a className="btn-rpg solid morph-btn" href="#about">
               {primaryButtonLabel}
             </a>
-            <a className="btn-rpg ghost" href="#support">
+            <a className="btn-rpg ghost morph-btn" href="#support">
               Support Sion <span aria-hidden="true">♡</span>
             </a>
           </div>
           <div className="hero-meta-strip">
             <span>Creator Universe</span>
             <span className="dot" aria-hidden="true">◇</span>
-            <span>Fantasy Archive</span>
+            <span>Interactive Journal</span>
             <span className="dot" aria-hidden="true">◇</span>
-            <span>Est. Sion Seoryu</span>
+            <span>Sion Seoryu</span>
           </div>
         </div>
 
-        {/* Layer 2: Official Sion Full-Body Artwork */}
+        {/* Layer 2: Official Sion Full-Body Artwork with gentle morph float */}
         <div
-          className="hero-character-wrap"
+          className="hero-character-wrap hero-char-morph"
           style={{ transform: `translate3d(0, ${offsetY * 0.08}px, 0)` }}
         >
           <div className="hero-aura" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function CinematicHero({
 
       {/* Scroll cue */}
       <a href="#about" className="hero-scroll-cue" aria-label="Scroll to Character Archive">
-        <span className="meta">Enter Archive</span>
+        <span className="meta">Open Archive</span>
         <span className="scroll-line" aria-hidden="true" />
       </a>
     </section>

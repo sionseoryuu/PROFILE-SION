@@ -1647,3 +1647,350 @@ html {
     display: none;
   }
 }
+
+/* ============ INTERACTIVE RPG MORPH ANIMATIONS & SLIDE-ONLY MEMORY GALLERY ============ */
+@keyframes morph-in-copy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes morph-in-char {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 16px, 0) scale(0.95);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes morph-slide-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, 0, 0) scale(0.94);
+    filter: blur(8px);
+    clip-path: inset(0 12% 0 0 round 6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes morph-slide-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-38px, 0, 0) scale(0.94);
+    filter: blur(8px);
+    clip-path: inset(0 0 0 12% round 6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.98); }
+  50% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.03); }
+}
+
+.hero-morph-in {
+  animation: morph-in-copy 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-char-morph {
+  animation: morph-in-char 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.morph-btn {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.28s ease,
+              background 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.morph-btn:hover {
+  border-radius: 999px;
+}
+
+.morph-next {
+  animation: morph-slide-next 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.morph-prev {
+  animation: morph-slide-prev 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* RPG Memory Desk Stage (Slide-Only Gallery) */
+.rpg-memory-stage {
+  position: relative;
+  border: 1px solid var(--antique);
+  outline: 1px solid rgba(195, 162, 116, 0.2);
+  outline-offset: 6px;
+  background: var(--chocolate);
+  overflow: hidden;
+  padding: 2.25rem 1.25rem 1.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.memory-desk-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.memory-desk-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.memory-desk-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 50% 42%, rgba(23, 18, 15, 0.2), rgba(23, 18, 15, 0.85)),
+    linear-gradient(180deg, rgba(23, 18, 15, 0.45) 0%, rgba(23, 18, 15, 0.25) 45%, rgba(23, 18, 15, 0.92) 100%);
+}
+
+.memory-carousel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.memory-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--champagne);
+  background: rgba(23, 18, 15, 0.78);
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s, box-shadow 0.24s;
+  backdrop-filter: blur(6px);
+}
+
+.memory-arrow:hover {
+  background: var(--champagne);
+  color: var(--espresso);
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(195, 162, 116, 0.45);
+}
+
+.memory-showcase-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.memory-orb-ring {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(82%, 34rem);
+  height: 92%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(195, 162, 116, 0.24) 0%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: orb-pulse 4.5s ease-in-out infinite;
+}
+
+.memory-showcase-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 44rem;
+  background: rgba(36, 26, 20, 0.92);
+  border: 1px solid var(--champagne);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.memory-frame-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #120d0a;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.memory-frame-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: center;
+  background: radial-gradient(circle at center, #2d2119 0%, #140f0c 100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memory-frame-btn:hover img {
+  transform: scale(1.03);
+}
+
+.memory-inspect-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(23, 18, 15, 0.85);
+  border: 1px solid var(--antique);
+  font-family: var(--f-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.memory-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.memory-caption-text h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0.2rem 0 0.25rem;
+}
+
+.memory-caption-text p {
+  color: var(--beige);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.memory-seal {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #c46f50, var(--terracotta) 65%, #733926 100%);
+  border: 1px solid rgba(240, 229, 213, 0.35);
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Filmstrip Navigator */
+.memory-filmstrip-wrap {
+  position: relative;
+  z-index: 2;
+  margin: 1.75rem auto 0;
+  max-width: 58rem;
+  padding: 0.65rem 0.5rem;
+  background: rgba(18, 13, 10, 0.86);
+  border-block: 6px dashed rgba(149, 118, 76, 0.35);
+}
+
+.memory-filmstrip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.5rem 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--antique) transparent;
+}
+
+.filmstrip-item {
+  flex: 0 0 clamp(6.5rem, 18vw, 9.5rem);
+  scroll-snap-align: center;
+  background: var(--espresso);
+  border: 1px solid var(--line);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  opacity: 0.58;
+  transform: scale(0.96);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filmstrip-item:hover {
+  opacity: 0.9;
+}
+
+.filmstrip-item.is-active {
+  opacity: 1;
+  transform: scale(1.03);
+  border-color: var(--champagne);
+  box-shadow: 0 0 18px rgba(195, 162, 116, 0.4);
+}
+
+.filmstrip-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.filmstrip-label {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .rpg-memory-stage {
+    padding: 1.5rem 0.6rem 1.25rem;
+  }
+  .memory-arrow {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.25rem;
+  }
+  .memory-caption-bar {
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-morph-in,
+  .hero-char-morph,
+  .morph-next,
+  .morph-prev,
+  .memory-orb-ring {
+    animation: none !important;
+  }
+}
