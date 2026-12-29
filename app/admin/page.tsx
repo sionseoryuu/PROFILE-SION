@@ -10,7 +10,7 @@ const db = url && key ? createClient(url, key) : null;
 type Row = Record<string, any>;
 type Tab = { table: string; fields: string[]; status?: string[] };
 const tabs: Record<string, Tab> = {
-  "Teks beranda": { table: "site_settings", fields: ["tagline", "bio", "button"] },
+  "Teks beranda": { table: "site_settings", fields: ["tagline", "headline", "bio", "button"] },
   "Link sosmed": { table: "social_links", fields: ["platform", "external_url", "display_order", "is_active"] },
   Donasi: { table: "donation_platforms", fields: ["name", "description", "external_url", "display_order", "is_active"] },
   Produk: { table: "products", fields: ["name", "description", "price", "cover_image", "purchase_url", "status"], status: ["coming_soon", "preorder", "available", "sold_out", "archived"] },
@@ -19,7 +19,7 @@ const tabs: Record<string, Tab> = {
   "Tata letak": { table: "site_settings", fields: [] },
   About: { table: "profiles", fields: ["display_name", "biography"] },
 };
-const labels: Row = { tagline: "Label kecil", title: "Judul", bio: "Deskripsi singkat", button: "Teks tombol", platform: "Platform", external_url: "Link (https://)", purchase_url: "Link beli (https://)", display_order: "Urutan", is_active: "Tampilkan", name: "Nama", description: "Deskripsi", price: "Harga (Rp)", cover_image: "Gambar", status: "Status", category: "Kategori", activity_date: "Tanggal", display_name: "Nama", biography: "Biografi" };
+const labels: Row = { tagline: "Label kecil", headline: "Judul utama (apit kata dengan *bintang* agar miring)", title: "Judul", bio: "Deskripsi singkat", button: "Teks tombol", platform: "Platform", external_url: "Link (https://)", purchase_url: "Link beli (https://)", display_order: "Urutan", is_active: "Tampilkan", name: "Nama", description: "Deskripsi", price: "Harga (Rp)", cover_image: "Gambar", status: "Status", category: "Kategori", activity_date: "Tanggal", display_name: "Nama", biography: "Biografi" };
 
 export default function Admin() {
   const [ok, setOk] = useState(false);

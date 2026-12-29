@@ -1,6 +1,4 @@
-import Link from "next/link";
-import Image from "next/image";
-import { FaTiktok, FaYoutube, FaInstagram, FaLink, FaEnvelope, FaHeart } from "react-icons/fa6";
+import { FaTiktok, FaYoutube, FaInstagram, FaLink } from "react-icons/fa6";
 import { list, order, sections, type Item } from "@/lib/content";
 
 export const revalidate = 60;
@@ -17,42 +15,64 @@ export default async function Home() {
   const sorted = order(home?.order).map((id) => content.find((c) => c.id === id)!);
   const h = ((settings.items.find((r) => r.setting_key === "home")?.setting_value ?? {}) as unknown) as Record<string, string>;
   const socials = links.items.filter((s) => s.external_url?.startsWith("https://"));
+  const headline = (h.headline || "A little world of *stories,* made with imagination.").split("*");
   return (
     <>
-    <section className="stage">
-      <h1 className="sr-only">Sion Seoryuu</h1>
-      <div className="art">
-        <picture>
-          <source media="(min-width: 768px)" srcSet="/images/banner.jpg" />
-          <img src="/images/hero-bg.jpg" alt="Ilustrasi Sion dengan bunga lili" fetchPriority="high" />
-        </picture>
-        <img className="hero-logo" src="/images/logo.png" alt="" />
-        <div className="embers" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
+    <section className="hero">
+      <div className="copy">
+        <span className="meta">{h.tagline || "Welcome to my universe"}</span>
+        <h1>{headline.map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</h1>
+        <p>{h.bio || "A place for creativity, stories, projects, and everything I love to share."}</p>
+        <div className="row">
+          <a className="btn solid" href="#portfolio">{h.button || "Explore my world"}</a>
+          <a className="btn" href="#support">Support Sion</a>
+        </div>
       </div>
-      <div className="intro">
-        <span>{h.tagline || "Content creator"}</span>
-        <p>{h.bio || "A personal space for creativity, stories, projects, and everything I love to share."}</p>
-        <a className="btn solid pill" href="#portfolio">{h.button || "Portfolio"} ↓</a>
+      <div className="figure"><img src="/images/sion-hero.png" alt="Sion berdiri dengan rompi cokelat" fetchPriority="high" /></div>
+      <div className="bar">
+        <a href="#character">Scroll to explore ↓</a>
         <div className="row icons">
           {socials.map((s) => {
             const Icon = icons[s.platform?.toLowerCase() ?? ""] ?? FaLink;
             return <a key={s.id} href={s.external_url!} aria-label={s.platform!} target="_blank" rel="noopener noreferrer"><Icon /></a>;
           })}
-          <a href="mailto:sionseoryu@gmail.com" aria-label="Email"><FaEnvelope /></a>
-          <a href="#support" aria-label="Support Sion"><FaHeart /></a>
         </div>
       </div>
     </section>
-    {sorted.map((c) => (
-      <section key={c.id} id={c.id} className="block">
-        <h2>{c.title}</h2>
-        {c.id === "about" && <Image className="portrait" src="/images/sion-portrait.jpg" alt="Potret Sion" width={1000} height={1096} />}
-        {c.items.length ? <ul className="grid">{c.items.map(card)}</ul> : c.id !== "about" && <p>Segera hadir.</p>}
-      </section>
-    ))}
+    <section id="character" className="block">
+      <span className="meta">The character</span>
+      <h2>Meet the <em>character.</em></h2>
+      <div className="gallery">
+        {[["banner.jpg", "Official banner"], ["sion-lily.jpg", "Portrait with lilies"], ["sion-full.png", "Little Sion"], ["sion-portrait.jpg", "Cheerful Sion"]].map(([f, label]) => (
+          <figure key={f}>
+            <a href={`/images/${f}`} target="_blank"><img src={`/images/${f}`} alt={label} loading="lazy" /></a>
+            <figcaption className="meta">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+    {sorted.map((c, n) => {
+      const [label, start, word, empty] = chapters[c.id];
+      return (
+        <section key={c.id} id={c.id} className="block">
+          <span className="meta">{String(n + 1).padStart(2, "0")} / {label}</span>
+          <h2>{start} <em>{word}</em></h2>
+          {c.items.length ? <ul className="grid">{c.items.map(card)}</ul> : <p className="empty">{empty}</p>}
+        </section>
+      );
+    })}
     </>
   );
 }
+
+const chapters: Record<string, [string, string, string, string]> = {
+  about: ["About", "Every character has", "a story.", "This story is being written."],
+  portfolio: ["Portfolio", "Things made with", "imagination.", "Something wonderful is being created."],
+  activities: ["Activities", "Moments that become", "memories.", "New memories are on the way."],
+  merch: ["The collection", "Made to be", "remembered.", "The first collection is still on the drawing table."],
+  support: ["Support", "Every little gesture", "means something.", "Support links will appear here."],
+  connect: ["Connect", "Find me around", "the internet.", "Links will appear here."],
+};
 
 function card(i: Item) {
   const link = i.purchase_url ?? i.external_url;
