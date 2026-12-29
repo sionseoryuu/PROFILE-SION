@@ -1,11 +1,10 @@
 export default function FantasySectionHeader({
-  chapter,
   label,
   titlePrefix,
   titleAccent,
   subtitle,
 }: {
-  chapter: string;
+  chapter?: string;
   label: string;
   titlePrefix: string;
   titleAccent: string;
@@ -14,7 +13,7 @@ export default function FantasySectionHeader({
   return (
     <header className="section-head">
       <span className="chapter-pill">
-        <span className="rune" aria-hidden="true">◆</span> {chapter} · {label} <span className="rune" aria-hidden="true">◆</span>
+        <span className="rune" aria-hidden="true">◆</span> {label} <span className="rune" aria-hidden="true">◆</span>
       </span>
       <h2 className="section-title">
         {titlePrefix} <em>{titleAccent}</em>

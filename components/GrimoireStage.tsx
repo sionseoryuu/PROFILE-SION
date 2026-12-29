@@ -26,7 +26,7 @@ export default function GrimoireStage({
   headline,
   bio,
   primaryButtonLabel,
-  characterImage = "/images/sion-hero.png",
+  characterImage = "/images/sion-chibi-closeup.png",
   profile,
 }: GrimoireStageProps) {
   const [phase, setPhase] = useState<"idle" | "open">("idle");
@@ -105,7 +105,7 @@ export default function GrimoireStage({
 
             <div className="grimoire-page left-page">
               <div className="parchment-header">
-                <span className="book-kicker">ARCHIVE · CODEX I</span>
+                <span className="book-kicker">ARCHIVE · CODEX</span>
                 <span className="book-kicker">SION SEORYU</span>
               </div>
 
@@ -114,8 +114,6 @@ export default function GrimoireStage({
                   src={profile.character_image_url || "/images/sion-lily.jpg"}
                   alt="Sion Seoryu portrait with crimson lilies"
                 />
-                <span className="photo-tape tl" aria-hidden="true" />
-                <span className="photo-tape br" aria-hidden="true" />
               </div>
 
               <div className="book-tab-row" role="tablist" aria-label="Grimoire pages">
@@ -154,7 +152,7 @@ export default function GrimoireStage({
                 <div className="parchment-content page-flip-in">
                   <div className="parchment-header">
                     <span className="book-kicker">CHARACTER ENTRY</span>
-                    <span className="book-kicker">PAGE 01</span>
+                    <span className="book-kicker">PROFILE</span>
                   </div>
                   <h2 className="book-title">{profile.display_name || "Sion Seoryu"}</h2>
                   <p className="book-role">{profile.title_role || "Storyteller & Creator"}</p>
@@ -170,14 +168,14 @@ export default function GrimoireStage({
                       <strong>{profile.personality || "Warm · Dreamy · Elegant"}</strong>
                     </div>
                     <div>
-                      <span className="book-stat-label">Chapter</span>
+                      <span className="book-stat-label">World</span>
                       <strong>Creator Universe</strong>
                     </div>
                   </div>
 
                   <div className="book-actions">
                     <button type="button" className="book-btn primary" onClick={() => jumpTo("#character")}>
-                      View Curved Gallery →
+                      View Gallery →
                     </button>
                     <button type="button" className="book-btn" onClick={() => jumpTo("#support")}>
                       Support Sion ♡
@@ -190,37 +188,37 @@ export default function GrimoireStage({
                     <span className="book-kicker">TABLE OF CONTENTS</span>
                     <span className="book-kicker">INDEX</span>
                   </div>
-                  <h2 className="book-title">Explore Chapters</h2>
+                  <h2 className="book-title">Explore Universe</h2>
                   <div className="book-divider" aria-hidden="true">◇ ◆ ◇</div>
                   <ul className="book-index">
                     <li>
                       <button type="button" onClick={() => jumpTo("#about")}>
-                        <span>Chapter 01</span> <strong>Character Archive</strong> <em>→</em>
+                        <strong>Character Archive</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#character")}>
-                        <span>Chapter 02</span> <strong>Portraits &amp; Expressions</strong> <em>→</em>
+                        <strong>Portraits &amp; Expressions</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#portfolio")}>
-                        <span>Chapter 03</span> <strong>Creative Archives</strong> <em>→</em>
+                        <strong>Creative Archives</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#activities")}>
-                        <span>Chapter 04</span> <strong>Moments &amp; Activities</strong> <em>→</em>
+                        <strong>Moments &amp; Activities</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#merch")}>
-                        <span>Chapter 05</span> <strong>Treasures of Sion</strong> <em>→</em>
+                        <strong>Treasures of Sion</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#support")}>
-                        <span>Chapter 06</span> <strong>Support The Journey</strong> <em>→</em>
+                        <strong>Support The Journey</strong> <em>→</em>
                       </button>
                     </li>
                   </ul>

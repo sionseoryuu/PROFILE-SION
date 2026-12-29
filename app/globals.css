@@ -2572,3 +2572,77 @@ html {
   background: transparent;
   box-shadow: none;
 }
+
+/* ============ GLOBAL CLEAN BORDERLESS MODE ============ */
+.chapter-section,
+.support-chapter,
+.fantasy-footer,
+.site-footer,
+.site-header,
+.navbar,
+.fantasy-nav,
+.ornamental-frame,
+.ornamental-card,
+.character-portrait-frame,
+.character-info-panel,
+.char-stat,
+.chapter-pill,
+.editorial-card,
+.editorial-media,
+.timeline-item,
+.timeline-media,
+.empty-archive,
+.product-card,
+.merch-card,
+.product-media,
+.support-panel,
+.support-platform-card,
+.social-card,
+.btn-rpg,
+.btn-rpg.solid,
+.btn-rpg.ghost,
+.rpg-tilted-frame,
+.book-portrait-frame,
+.grimoire-book,
+.grimoire-close,
+.book-tab,
+.book-btn,
+.modal-card,
+.lightbox-frame {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+.ornamental-frame .corner,
+.golden-divider span,
+.book-portrait-frame .photo-tape {
+  display: none !important;
+}
+
+.chapter-pill {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+}
+
+.ornamental-frame,
+.ornamental-card,
+.character-info-panel,
+.editorial-card,
+.timeline-item,
+.empty-archive,
+.product-card,
+.merch-card,
+.support-panel,
+.support-platform-card,
+.social-card {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28) !important;
+}
+
+.timeline-list::before {
+  background: rgba(195, 162, 116, 0.16) !important;
+}
+
+.chapter-section {
+  background: transparent;
+}

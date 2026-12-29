@@ -54,7 +54,7 @@ export default async function Home() {
         }
         primaryButtonLabel={homeSettings.button || "About Sion · Open Book"}
         heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.jpg"}
-        characterImage={homeSettings.hero_character || "/images/sion-hero.png"}
+        characterImage="/images/sion-chibi-closeup.png"
         profile={content.about?.[0] ?? {}}
       />
 
@@ -71,7 +71,6 @@ export default async function Home() {
               <section id="about" className="chapter-section chapter-about">
                 <div className="chapter-container">
                   <FantasySectionHeader
-                    chapter="Chapter 01"
                     label="Character Archive"
                     titlePrefix="The Story of"
                     titleAccent="Sion"
@@ -132,7 +131,6 @@ export default async function Home() {
               <section id="character" className="chapter-section chapter-gallery-bleed">
                 <div className="chapter-container">
                   <FantasySectionHeader
-                    chapter="Chapter 02"
                     label="Gallery of Memories"
                     titlePrefix="Portraits &"
                     titleAccent="Expressions"
@@ -150,7 +148,6 @@ export default async function Home() {
             <section key={id} id="portfolio" className="chapter-section chapter-portfolio">
               <div className="chapter-container">
                 <FantasySectionHeader
-                  chapter="Chapter 03"
                   label="Creative Archives"
                   titlePrefix="Memories &"
                   titleAccent="Creations"
@@ -206,7 +203,6 @@ export default async function Home() {
             <section key={id} id="activities" className="chapter-section chapter-activities">
               <div className="chapter-container">
                 <FantasySectionHeader
-                  chapter="Chapter 04"
                   label="Moments Along the Way"
                   titlePrefix="Moments &"
                   titleAccent="Activities"
@@ -261,7 +257,6 @@ export default async function Home() {
             <section key={id} id="merch" className="chapter-section chapter-merch">
               <div className="chapter-container">
                 <FantasySectionHeader
-                  chapter="Chapter 05"
                   label="Treasures of Sion"
                   titlePrefix="Special"
                   titleAccent="Collections"
@@ -283,7 +278,6 @@ export default async function Home() {
             <section key={id} id="connect" className="chapter-section chapter-connect">
               <div className="chapter-container">
                 <FantasySectionHeader
-                  chapter="Chapter 07"
                   label="Connect With Sion"
                   titlePrefix="Find Me Around the"
                   titleAccent="Internet."

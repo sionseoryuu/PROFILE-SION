@@ -19,28 +19,28 @@ const ORBIT_CSS = `
 .oh .sub{left:0;right:0;top:330px;text-align:center;font-size:16.5px;line-height:24px;color:#B7A48F}
 .oh .btn{top:398px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-mono),monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
 .oh .btn:hover{transform:translateY(-2px)}
-.oh .go{left:50%;transform:translateX(-106%);padding:0 28px;background:#F0E5D5;color:#17120F;border:1px solid #F0E5D5;box-shadow:0 12px 28px -10px rgba(195,162,116,.45)}
+.oh .go{left:50%;transform:translateX(-106%);padding:0 28px;background:#F0E5D5;color:#17120F;border:0;box-shadow:0 12px 28px -10px rgba(195,162,116,.45)}
 .oh .go:hover{transform:translateX(-106%) translateY(-2px);background:#C3A274;border-color:#C3A274}
-.oh .watch{left:50%;transform:translateX(8%);padding:0 26px;background:rgba(36,26,20,.82);color:#F0E5D5;border:1px solid #95764C;box-shadow:0 8px 22px -10px rgba(0,0,0,.6)}
-.oh .watch:hover{transform:translateX(8%) translateY(-2px);border-color:#C3A274;background:rgba(48,34,25,.95)}
+.oh .watch{left:50%;transform:translateX(8%);padding:0 26px;background:rgba(36,26,20,.82);color:#F0E5D5;border:0;box-shadow:0 8px 22px -10px rgba(0,0,0,.6)}
+.oh .watch:hover{transform:translateX(8%) translateY(-2px);background:rgba(48,34,25,.95)}
 
 /* centre: Sion surrounded by 3D orbit of curved archive cards */
 .oh .scene{left:0;top:0;width:1440px;height:860px;perspective:1980px;perspective-origin:720px 660px;pointer-events:none}
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
-.oh .sion-center{position:absolute;left:50%;top:452px;height:430px;width:auto;transform:translateX(-50%) translateZ(0);object-fit:contain;filter:drop-shadow(0 18px 36px rgba(0,0,0,.85))}
+.oh .sion-center{position:absolute;left:50%;top:476px;height:315px;width:auto;transform:translateX(-50%) translateZ(0);object-fit:contain;filter:drop-shadow(0 22px 44px rgba(0,0,0,.8))}
 .oh .ringwrap{position:absolute;left:720px;top:635px;width:0;height:0;transform-style:preserve-3d}
 .oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateZ(-2.6deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(195,162,116,.3);clip-path:inset(0 0 50% 0)}
+.oh .path{position:absolute;border-radius:50%;box-shadow:none;clip-path:inset(0 0 50% 0)}
 .oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
 .oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
-.oh .pn.glass{background:linear-gradient(115deg,rgba(48,34,25,.92),rgba(36,26,20,.96) 50%,rgba(68,49,38,.88));box-shadow:inset 0 0 0 1px rgba(195,162,116,.48),inset 0 -14px 24px rgba(0,0,0,.28)}
-.oh .pn.tile{background:#241A14 center/cover no-repeat;box-shadow:inset 0 0 0 1.5px rgba(195,162,116,.55)}
-.oh .pn.drk{background:linear-gradient(90deg,#1b130f,#3a291f 65%,#5e4532);box-shadow:inset 0 0 0 1px rgba(149,118,76,.35)}
+.oh .pn.glass{background:linear-gradient(115deg,rgba(48,34,25,.92),rgba(36,26,20,.96) 50%,rgba(68,49,38,.88));box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.oh .pn.tile{background:#241A14 center/cover no-repeat;box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.oh .pn.drk{background:linear-gradient(90deg,#1b130f,#3a291f 65%,#5e4532);box-shadow:0 16px 36px rgba(0,0,0,.35)}
 .oh .pn .ct{position:absolute;inset:0;transition:opacity .35s}
 .oh .bk .pn .ct{opacity:0}
-.oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:rgba(36,26,20,.88)!important;box-shadow:inset 0 0 0 1px rgba(149,118,76,.2)!important}
-.oh .pn i{position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:8px;display:grid;place-items:center;border:1px solid rgba(195,162,116,.5);background:linear-gradient(145deg,#C3A274,#95764C);color:#17120F;font-style:normal;font-size:13px;font-weight:700}
+.oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:rgba(36,26,20,.88)!important;box-shadow:none!important}
+.oh .pn i{position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:8px;display:grid;place-items:center;border:0;background:linear-gradient(145deg,#C3A274,#95764C);color:#17120F;font-style:normal;font-size:13px;font-weight:700}
 .oh .pn b{position:absolute;left:56px;font-family:var(--f-display),Georgia,serif;font-size:19px;font-weight:500;letter-spacing:-.01em;color:#F0E5D5;line-height:20px}
 .oh .pn small{position:absolute;left:56px;font-family:var(--f-mono),monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#C3A274;white-space:nowrap}
 
@@ -50,10 +50,10 @@ const ORBIT_CSS = `
 .oh .lines .pulse.r{animation-delay:4s}
 
 /* floating luxury archive cards */
-.oh .card{position:absolute;border-radius:20px;background:rgba(36,26,20,.88);border:1px solid rgba(195,162,116,.38);box-shadow:0 22px 44px -18px rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.oh .card{position:absolute;border-radius:20px;background:rgba(36,26,20,.88);border:0;box-shadow:0 22px 44px -18px rgba(0,0,0,.72);backdrop-filter:blur(8px)}
 .oh .cardL{left:108px;top:290px;width:210px;height:184px;transform:rotate(-5deg)}
 .oh .cardR{left:1124px;top:338px;width:206px;height:180px;transform:rotate(6deg)}
-.oh .cardL .wave{position:absolute;left:26px;top:26px;width:34px;height:34px;border-radius:50%;background:rgba(195,162,116,.15);border:1px solid rgba(195,162,116,.45);display:flex;align-items:center;justify-content:center;gap:2.4px}
+.oh .cardL .wave{position:absolute;left:26px;top:26px;width:34px;height:34px;border-radius:50%;background:rgba(195,162,116,.15);border:0;display:flex;align-items:center;justify-content:center;gap:2.4px}
 .oh .wave b{width:2px;border-radius:2px;background:#C3A274;animation:oh-eq 1.2s ease-in-out infinite}
 .oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:15px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
 .oh .card h4{position:absolute;font-family:var(--f-display),Georgia,serif;font-size:18px;line-height:22px;font-weight:500;color:#F0E5D5}
@@ -179,7 +179,7 @@ export function OrbitHero({
   subtitle = "A little universe, where stories, creativity,\nand imagination come together.",
   primaryCta = "About Sion · Open Book",
   secondaryCta = "Support Sion ♡",
-  centerImage = "/images/sion-hero.png",
+  centerImage = "/images/sion-chibi-closeup.png",
   ringSeconds = 44,
   onPrimaryClick,
   className,
@@ -316,7 +316,7 @@ export function OrbitHero({
 
         <div className="abs scene">
           <div className="world">
-            <img className="sion-center" src={centerImage} alt="Official full-body artwork of Sion Seoryu" />
+            <img className="sion-center" src={centerImage} alt="Official chibi close-up portrait of Sion Seoryu" />
             <div className="ringwrap">
               <div className="orb">
                 <div className="spin" ref={spinRef} />

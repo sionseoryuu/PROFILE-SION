@@ -21,7 +21,6 @@ export default function SupportPanel({ platforms }: { platforms: Item[] }) {
 
       <div className="chapter-container support-inner">
         <FantasySectionHeader
-          chapter="Chapter 06"
           label="Support The Journey"
           titlePrefix="Every Little Support Becomes a"
           titleAccent="Story."
