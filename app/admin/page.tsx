@@ -12,14 +12,14 @@ type Tab = { table: string; fields: string[]; status?: string[] };
 const tabs: Record<string, Tab> = {
   "Teks beranda": { table: "site_settings", fields: ["tagline", "headline", "bio", "button"] },
   "Link sosmed": { table: "social_links", fields: ["platform", "external_url", "display_order", "is_active"] },
-  Donasi: { table: "donation_platforms", fields: ["name", "description", "external_url", "display_order", "is_active"] },
+  Donasi: { table: "donation_platforms", fields: ["name", "description", "icon", "external_url", "display_order", "is_active"] },
   Produk: { table: "products", fields: ["name", "description", "price", "cover_image", "purchase_url", "status"], status: ["coming_soon", "preorder", "available", "sold_out", "archived"] },
   Portfolio: { table: "portfolio_projects", fields: ["title", "category", "description", "cover_image", "external_url", "status"], status: ["draft", "published"] },
   Aktivitas: { table: "activities", fields: ["title", "description", "activity_date", "cover_image", "external_url", "status"], status: ["draft", "published"] },
   "Tata letak": { table: "site_settings", fields: [] },
   About: { table: "profiles", fields: ["display_name", "biography"] },
 };
-const labels: Row = { tagline: "Label kecil", headline: "Judul utama (apit kata dengan *bintang* agar miring)", title: "Judul", bio: "Deskripsi singkat", button: "Teks tombol", platform: "Platform", external_url: "Link (https://)", purchase_url: "Link beli (https://)", display_order: "Urutan", is_active: "Tampilkan", name: "Nama", description: "Deskripsi", price: "Harga (Rp)", cover_image: "Gambar", status: "Status", category: "Kategori", activity_date: "Tanggal", display_name: "Nama", biography: "Biografi" };
+const labels: Row = { tagline: "Label kecil", headline: "Judul utama (apit kata dengan *bintang* agar miring)", title: "Judul", bio: "Deskripsi singkat", button: "Teks tombol", platform: "Platform", external_url: "Link (https://)", purchase_url: "Link beli (https://)", icon: "Ikon platform", display_order: "Urutan", is_active: "Tampilkan", name: "Nama", description: "Deskripsi", price: "Harga (Rp)", cover_image: "Gambar", status: "Status", category: "Kategori", activity_date: "Tanggal", display_name: "Nama", biography: "Biografi" };
 
 export default function Admin() {
   const [ok, setOk] = useState(false);
@@ -66,7 +66,7 @@ export default function Admin() {
     </section>
   );
 
-  async function upload(file?: File) {
+  async function upload(field: string, file?: File) {
     if (!file) return;
     if (file.size > 5e6) return setMsg("Gambar maksimal 5 MB.");
     setBusy(true);
@@ -74,7 +74,7 @@ export default function Admin() {
     const { error } = await db!.storage.from("media").upload(path, file);
     setBusy(false);
     if (error) return setMsg(error.message);
-    setEdit((v) => ({ ...v, cover_image: db!.storage.from("media").getPublicUrl(path).data.publicUrl }));
+    setEdit((v) => ({ ...v, [field]: db!.storage.from("media").getPublicUrl(path).data.publicUrl }));
   }
 
   async function save(e: React.FormEvent) {
@@ -141,10 +141,10 @@ export default function Admin() {
                 <select value={edit[f] ?? t.status![0]} onChange={(e) => setEdit({ ...edit, [f]: e.target.value })}>{t.status!.map((s) => <option key={s}>{s}</option>)}</select>
               ) : f === "is_active" ? (
                 <input type="checkbox" checked={edit[f] ?? true} onChange={(e) => setEdit({ ...edit, [f]: e.target.checked })} />
-              ) : f === "cover_image" ? (
+              ) : f === "cover_image" || f === "icon" ? (
                 <>
                   {edit[f] && <img src={edit[f]} alt="Pratinjau" />}
-                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => upload(e.target.files?.[0])} />
+                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => upload(f, e.target.files?.[0])} />
                 </>
               ) : ["description", "bio", "biography"].includes(f) ? (
                 <textarea rows={4} value={edit[f] ?? ""} onChange={(e) => setEdit({ ...edit, [f]: e.target.value })} />

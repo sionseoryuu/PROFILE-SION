@@ -85,3 +85,49 @@ main:not(:has(.stage)){display:block;padding-top:4.5rem}
 header nav,header nav.open{margin:0 auto}
 body:not(.scrolled) header:has(~ main .stage) .mark{visibility:hidden}
 }
+/* fantasy RPG layer */
+:root{--espresso:#17120F;--chocolate:#241B14;--cocoa:#403025;--ivory:#F0E5D5;--beige:#B7A48F;--champagne:#C3A274;--antique:#95764C;--terra:#A85E43;--line:#95764C55}
+.chapter{position:relative;max-width:76rem;margin:auto;padding:4rem 6vw;scroll-margin-top:4rem;background:radial-gradient(60% 40% at 50% 0,#c3a27414,transparent)}
+.title{text-align:center;margin-bottom:2.5rem}
+.title h2{font-size:clamp(1.8rem,4vw,2.75rem);font-weight:500;margin-top:.5rem}
+.title::after{content:"◇ ◆ ◇";display:block;margin-top:.75rem;color:var(--antique);letter-spacing:.5em;background:linear-gradient(90deg,transparent,var(--antique),transparent) center/100% 1px no-repeat;text-shadow:0 0 8px var(--espresso)}
+.meta{color:var(--champagne)}
+.frame{border:1px solid var(--antique);outline:1px solid var(--line);outline-offset:8px;box-shadow:0 0 40px #c3a2741f}
+.story{display:grid;gap:2.5rem;align-items:center}
+.story>img{width:min(100%,20rem);margin:auto;border-radius:999px 999px 4px 4px}
+.cards{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),21rem));justify-content:center}
+.cards li,.timeline li{position:relative;padding:1.25rem;background:linear-gradient(160deg,#302219,#241B14);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,translate .3s;overflow-wrap:anywhere}
+.cards li::before,.cards li::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--champagne)}
+.cards li::before{top:4px;left:4px;border-width:1px 0 0 1px}
+.cards li::after{bottom:4px;right:4px;border-width:0 1px 1px 0}
+.cards li:hover{translate:0 -5px;border-color:var(--champagne);box-shadow:0 0 28px #c3a27440}
+.cards img,.timeline img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:1rem;transition:scale .5s}
+.cards a:hover img{scale:1.03}
+.chapter h3{font-size:1.35rem}
+.price{font-family:var(--f-mono),monospace;color:var(--champagne)}
+.merch .cards li{border-style:dashed;border-radius:14px}
+.timeline{max-width:40rem;margin:auto;border-left:1px solid var(--antique);padding-left:1.5rem;display:grid;gap:1.5rem}
+.timeline li::before{content:"◆";position:absolute;left:-1.9rem;top:1rem;color:var(--champagne)}
+.support-box{max-width:38rem;margin:auto;padding:2.5rem 1.5rem;text-align:center;display:grid;gap:1.25rem;justify-items:center;background:var(--chocolate)}
+.support-box .row{justify-content:center}
+.support-box .btn img{display:inline;width:1.25rem;height:1.25rem;margin-right:.5rem}
+.btn.big{padding:1.1rem 2.5rem;letter-spacing:.14em;box-shadow:0 0 30px #c3a27455}
+.btn:hover{box-shadow:0 0 22px #c3a27466}
+.film{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem .5rem;background:var(--chocolate);border-block:10px dashed var(--cocoa)}
+.film button{flex:0 0 min(70%,16rem);scroll-snap-align:center;cursor:zoom-in;overflow:hidden}
+.film img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--cocoa);margin-bottom:.5rem;transition:scale .5s}
+.film button:hover img{scale:1.05}
+dialog{margin:auto;background:var(--espresso);color:var(--ivory);border:1px solid var(--antique);padding:1rem;max-width:94vw}
+dialog::backdrop{background:#000d}
+dialog>img{max-height:72svh;max-width:100%;margin:auto;animation:zoom .3s both}
+.controls{display:flex;justify-content:center;gap:1rem;margin-top:1rem}
+.controls button{min-width:3rem;padding:.5rem 1rem;border:1px solid var(--antique)}
+.float{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:9;padding:.75rem 1.1rem;border-radius:999px;background:var(--terra);color:#fff;box-shadow:0 6px 20px #0008}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.embers i{position:absolute;bottom:10%;width:4px;height:4px;border-radius:50%;background:var(--champagne);box-shadow:0 0 8px 2px #c3a27488;opacity:0;animation:float-up 10s linear infinite}
+@keyframes float-up{20%{opacity:.8}100%{translate:20px -40vh;opacity:0}}
+@keyframes zoom{from{opacity:0;scale:.95}}
+@keyframes drift{to{translate:0 3rem;opacity:.6}}
+@supports (animation-timeline:view()){.chapter{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 180px}.banner{animation:drift linear both;animation-timeline:scroll();animation-range:0 70vh}}
+@media(min-width:768px){.story{grid-template-columns:20rem 1fr;gap:4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.embers{display:none}}

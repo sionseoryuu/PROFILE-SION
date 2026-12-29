@@ -19,8 +19,7 @@ export const socials: Item[] = [
   { id: "yt", platform: "YouTube", external_url: "https://youtube.com/@sionseoryuu" },
   { id: "ig", platform: "Instagram", external_url: "https://www.instagram.com/sionseoryuu" },
 ];
-const donate: Item[] = [{ id: "sb", name: "Sociabuzz", external_url: "https://sociabuzz.com/sionseoryu/tribe" }];
-const fallback: Record<string, Item[]> = { social_links: socials, donation_platforms: donate };
+const fallback: Record<string, Item[]> = { social_links: socials };
 
 // RLS membatasi hasil ke konten publik saja.
 export async function list(table: string): Promise<{ items: Item[]; note?: string }> {
