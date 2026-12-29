@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import AmbientParticles from "./AmbientParticles";
+import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 
 interface ProfileData {
   display_name?: string;
@@ -26,35 +26,17 @@ export default function GrimoireStage({
   headline,
   bio,
   primaryButtonLabel,
-  heroBackground = "/images/rpg-desk-banner.jpg",
   characterImage = "/images/sion-hero.png",
   profile,
 }: GrimoireStageProps) {
-  const [phase, setPhase] = useState<"idle" | "zooming" | "open">("idle");
+  const [phase, setPhase] = useState<"idle" | "open">("idle");
   const [bookTab, setBookTab] = useState<"bio" | "gallery">("bio");
-  const [offsetY, setOffsetY] = useState(0);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches || window.innerWidth < 768) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setOffsetY(Math.min(window.scrollY, 700)));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  // Lock body scroll while the AAA Grimoire book overlay is open
   useEffect(() => {
     if (phase === "open") {
       document.body.style.overflow = "hidden";
       const onKey = (e: KeyboardEvent) => {
-        if (e.key === "Escape") closeBook();
+        if (e.key === "Escape") setPhase("idle");
       };
       window.addEventListener("keydown", onKey);
       return () => {
@@ -66,19 +48,6 @@ export default function GrimoireStage({
     }
   }, [phase]);
 
-  const openBook = () => {
-    if (phase !== "idle") return;
-    setBookTab("bio");
-    setPhase("zooming");
-    window.setTimeout(() => {
-      setPhase("open");
-    }, 520);
-  };
-
-  const closeBook = () => {
-    setPhase("idle");
-  };
-
   const jumpTo = (hash: string) => {
     setPhase("idle");
     window.setTimeout(() => {
@@ -87,99 +56,33 @@ export default function GrimoireStage({
     }, 120);
   };
 
-  const headlineParts = headline.split("*");
+  // Split headline on *asterisks* for line 1 / italic accent line 2
+  const parts = headline.split("*");
+  const titleLine1 = (parts[0] || "Welcome to the world of").trim();
+  const titleLine2 = (parts[1] || "Sion Seoryu.").trim();
+
   const fullBio =
     profile.biography ||
     "A creator universe shaped by warmth, elegance, storytelling, and fantasy-inspired imagination. Official biography details can be updated anytime through the Admin Archive.";
 
   return (
     <>
-      <section
-        id="top"
-        className={`hero-stage aaa-stage ${phase === "zooming" ? "is-camera-diving" : ""} ${phase === "open" ? "is-book-open" : ""}`}
-        aria-label="Welcome to Sion Seoryu Universe"
-      >
-        {/* Layer 1: Antique Wooden Sanctuary Desk Background */}
-        <div
-          className="hero-bg-layer aaa-desk-camera"
-          style={phase === "idle" ? { transform: `translate3d(0, ${offsetY * 0.2}px, 0) scale(1.04)` } : undefined}
-        >
-          <img src={heroBackground} alt="" className="hero-bg-img" fetchPriority="high" />
-        </div>
-        <div className="hero-vignette" aria-hidden="true" />
-        <div className="hero-grain" aria-hidden="true" />
-        <div className="camera-flash" aria-hidden="true" />
+      <OrbitHero
+        tagline={tagline}
+        titleLine1={titleLine1}
+        titleLine2={titleLine2}
+        subtitle={bio}
+        primaryCta={primaryButtonLabel}
+        secondaryCta="Support Sion ♡"
+        centerImage={characterImage}
+        ringSeconds={44}
+        onPrimaryClick={() => {
+          setBookTab("bio");
+          setPhase("open");
+        }}
+      />
 
-        <AmbientParticles className="hero-particles" />
-
-        {/* Ornamental Frame */}
-        <div className="hero-frame-border" aria-hidden="true">
-          <span className="hf-corner tl" />
-          <span className="hf-corner tr" />
-          <span className="hf-corner bl" />
-          <span className="hf-corner br" />
-        </div>
-
-        {/* Clickable Glowing Grimoire Hotspot on the Left Desk */}
-        <button
-          type="button"
-          className="desk-book-hotspot"
-          onClick={openBook}
-          aria-label="Open Sion Seoryu's About Book"
-        >
-          <span className="hotspot-ring" aria-hidden="true" />
-          <span className="hotspot-dot" aria-hidden="true">✦</span>
-          <span className="hotspot-label">Open Diary · About Sion</span>
-        </button>
-
-        {/* Main Hero Composition */}
-        <div className="hero-inner aaa-hero-content">
-          <div className="hero-copy hero-morph-in">
-            <p className="hero-eyebrow">
-              <span className="rune" aria-hidden="true">◆</span> {tagline} <span className="rune" aria-hidden="true">◆</span>
-            </p>
-            <h1 className="hero-headline">
-              {headlineParts.map((part, idx) =>
-                idx % 2 === 1 ? <em key={idx}>{part}</em> : <span key={idx}>{part}</span>
-              )}
-            </h1>
-            <p className="hero-desc">{bio}</p>
-            <div className="hero-cta-row">
-              <button type="button" className="btn-rpg solid morph-btn" onClick={openBook}>
-                {primaryButtonLabel} <span aria-hidden="true">✦</span>
-              </button>
-              <a className="btn-rpg ghost morph-btn" href="#support">
-                Support Sion <span aria-hidden="true">♡</span>
-              </a>
-            </div>
-            <div className="hero-meta-strip">
-              <span>Click the book or button to dive in</span>
-              <span className="dot" aria-hidden="true">◇</span>
-              <span>Sion Seoryu</span>
-            </div>
-          </div>
-
-          <div
-            className="hero-character-wrap hero-char-morph"
-            style={phase === "idle" ? { transform: `translate3d(0, ${offsetY * 0.08}px, 0)` } : undefined}
-          >
-            <div className="hero-aura" aria-hidden="true" />
-            <img
-              src={characterImage}
-              alt="Official full-body artwork of Sion Seoryu"
-              className="hero-character-img"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
-
-        <a href="#about" className="hero-scroll-cue" aria-label="Scroll to Character Archive">
-          <span className="meta">Scroll Archive</span>
-          <span className="scroll-line" aria-hidden="true" />
-        </a>
-      </section>
-
-      {/* ============ AAA 3D OPEN GRIMOIRE BOOK MODAL ============ */}
+      {/* Interactive 3D Open Grimoire Book Modal */}
       {phase === "open" && (
         <div
           className="grimoire-backdrop"
@@ -187,21 +90,19 @@ export default function GrimoireStage({
           aria-modal="true"
           aria-label="Sion Seoryu Character Grimoire"
           onClick={(e) => {
-            if (e.target === e.currentTarget) closeBook();
+            if (e.target === e.currentTarget) setPhase("idle");
           }}
         >
           <div className="grimoire-book">
-            {/* Book Top Action */}
             <button
               type="button"
               className="grimoire-close"
-              onClick={closeBook}
-              aria-label="Close book and return to desk"
+              onClick={() => setPhase("idle")}
+              aria-label="Close book"
             >
               × Close Book
             </button>
 
-            {/* Left Cover / Portrait Page */}
             <div className="grimoire-page left-page">
               <div className="parchment-header">
                 <span className="book-kicker">ARCHIVE · CODEX I</span>
@@ -225,7 +126,7 @@ export default function GrimoireStage({
                   className={`book-tab ${bookTab === "bio" ? "is-active" : ""}`}
                   onClick={() => setBookTab("bio")}
                 >
-                  Story & Profile
+                  Story &amp; Profile
                 </button>
                 <button
                   type="button"
@@ -241,7 +142,6 @@ export default function GrimoireStage({
               <div className="wax-seal" aria-hidden="true">✦</div>
             </div>
 
-            {/* Book Center Spine */}
             <div className="grimoire-spine" aria-hidden="true">
               <span className="spine-ring" />
               <span className="spine-ring" />
@@ -249,7 +149,6 @@ export default function GrimoireStage({
               <span className="spine-ring" />
             </div>
 
-            {/* Right Parchment Page */}
             <div className="grimoire-page right-page" key={bookTab}>
               {bookTab === "bio" ? (
                 <div className="parchment-content page-flip-in">
@@ -278,7 +177,7 @@ export default function GrimoireStage({
 
                   <div className="book-actions">
                     <button type="button" className="book-btn primary" onClick={() => jumpTo("#character")}>
-                      Slide Photo Gallery →
+                      View Curved Gallery →
                     </button>
                     <button type="button" className="book-btn" onClick={() => jumpTo("#support")}>
                       Support Sion ♡
@@ -301,7 +200,7 @@ export default function GrimoireStage({
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#character")}>
-                        <span>Chapter 02</span> <strong>Memory Carousel</strong> <em>→</em>
+                        <span>Chapter 02</span> <strong>Portraits &amp; Expressions</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
@@ -311,7 +210,7 @@ export default function GrimoireStage({
                     </li>
                     <li>
                       <button type="button" onClick={() => jumpTo("#activities")}>
-                        <span>Chapter 04</span> <strong>Moments & Activities</strong> <em>→</em>
+                        <span>Chapter 04</span> <strong>Moments &amp; Activities</strong> <em>→</em>
                       </button>
                     </li>
                     <li>
