@@ -42,6 +42,22 @@ export default async function Home() {
 
   const homeSettings = (settingsRes.items.find((r) => r.setting_key === "home")?.setting_value ?? {}) as Record<string, any>;
   const contactEmail = homeSettings.contact_email || "sionseoryu@gmail.com";
+  const orbitSocials = [
+    ...content.connect
+      .filter((s) => s.is_active !== false && safeExternalUrl(s.external_url))
+      .map((s) => ({
+        id: String(s.id),
+        platform: String(s.platform || "Social"),
+        username: s.username ? String(s.username) : "Official Channel",
+        external_url: safeExternalUrl(s.external_url)!,
+      })),
+    {
+      id: "email",
+      platform: "Email",
+      username: contactEmail,
+      external_url: `mailto:${contactEmail}`,
+    },
+  ];
 
   return (
     <>
@@ -54,7 +70,8 @@ export default async function Home() {
         }
         primaryButtonLabel={homeSettings.button || "About Sion · Open Book"}
         heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.jpg"}
-        characterImage="/images/sion-chibi-closeup.png"
+        characterImage="/images/sion-full.png"
+        socialLinks={orbitSocials}
         profile={content.about?.[0] ?? {}}
       />
 

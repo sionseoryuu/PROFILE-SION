@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { OrbitHero, type OrbitSocialItem } from "@/components/ui/orbit-cards-hero";
 
 interface ProfileData {
   display_name?: string;
@@ -18,6 +18,7 @@ interface GrimoireStageProps {
   primaryButtonLabel: string;
   heroBackground?: string;
   characterImage?: string;
+  socialLinks?: OrbitSocialItem[];
   profile: ProfileData;
 }
 
@@ -26,7 +27,8 @@ export default function GrimoireStage({
   headline,
   bio,
   primaryButtonLabel,
-  characterImage = "/images/sion-chibi-closeup.png",
+  characterImage = "/images/sion-full.png",
+  socialLinks,
   profile,
 }: GrimoireStageProps) {
   const [phase, setPhase] = useState<"idle" | "open">("idle");
@@ -73,9 +75,10 @@ export default function GrimoireStage({
         titleLine2={titleLine2}
         subtitle={bio}
         primaryCta={primaryButtonLabel}
-        secondaryCta="Support Sion ♡"
+        secondaryCta="Connect & Socials ↓"
         centerImage={characterImage}
-        ringSeconds={44}
+        socialLinks={socialLinks}
+        ringSeconds={42}
         onPrimaryClick={() => {
           setBookTab("bio");
           setPhase("open");

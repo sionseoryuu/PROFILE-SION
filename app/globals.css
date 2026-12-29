@@ -525,7 +525,7 @@ html {
 .chapter-section {
   position: relative;
   padding: 5.5rem 6vw;
-  scroll-margin-top: 4.2rem;
+  scroll-margin-top: 5.5rem;
   border-bottom: 1px solid rgba(149, 118, 76, 0.14);
   background: radial-gradient(55% 40% at 50% 0%, rgba(195, 162, 116, 0.06), transparent 70%);
 }
@@ -536,8 +536,11 @@ html {
 }
 
 .section-head {
+  position: relative;
+  z-index: 2;
   text-align: center;
   margin-bottom: 3rem;
+  overflow-wrap: break-word;
 }
 
 .chapter-pill {
@@ -1212,6 +1215,7 @@ html {
 .support-chapter {
   position: relative;
   padding: 6rem 6vw;
+  scroll-margin-top: 5.5rem;
   overflow: hidden;
   border-bottom: 1px solid rgba(149, 118, 76, 0.2);
 }
@@ -1275,6 +1279,8 @@ html {
 
 .support-platforms {
   width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.85rem;

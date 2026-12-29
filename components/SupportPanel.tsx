@@ -9,7 +9,6 @@ function safeExternal(u?: string | null) {
 
 export default function SupportPanel({ platforms }: { platforms: Item[] }) {
   const active = platforms.filter((p) => p.is_active !== false && safeExternal(p.external_url));
-  const primary = active[0];
 
   return (
     <section id="support" className="support-chapter">
@@ -38,20 +37,7 @@ export default function SupportPanel({ platforms }: { platforms: Item[] }) {
           </div>
 
           <div className="support-actions">
-            {primary ? (
-              <a
-                href={safeExternal(primary.external_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-rpg solid support-main-cta"
-              >
-                SUPPORT SION <span aria-hidden="true">♡</span>
-              </a>
-            ) : (
-              <p className="meta">Support platforms have not been configured yet.</p>
-            )}
-
-            {active.length > 0 && (
+            {active.length > 0 ? (
               <div className="support-platforms">
                 {active.map((p) => (
                   <a
@@ -74,6 +60,8 @@ export default function SupportPanel({ platforms }: { platforms: Item[] }) {
                   </a>
                 ))}
               </div>
+            ) : (
+              <p className="meta">Support platforms have not been configured yet.</p>
             )}
           </div>
         </OrnamentalFrame>

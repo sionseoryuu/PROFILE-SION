@@ -2,57 +2,75 @@
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 
+export interface OrbitSocialItem {
+  id: string;
+  platform: string;
+  username?: string;
+  external_url: string;
+}
+
+const DEFAULT_ORBIT_SOCIALS: OrbitSocialItem[] = [
+  { id: "tt", platform: "TikTok", username: "@sionseoryuu", external_url: "https://www.tiktok.com/@sionseoryuu" },
+  { id: "yt", platform: "YouTube", username: "@sionseoryuu", external_url: "https://youtube.com/@sionseoryuu" },
+  { id: "ig", platform: "Instagram", username: "@sionseoryuu", external_url: "https://www.instagram.com/sionseoryuu" },
+  { id: "mail", platform: "Email", username: "sionseoryu@gmail.com", external_url: "mailto:sionseoryu@gmail.com" },
+];
+
 const ORBIT_CSS = `
 :where(.oh *){box-sizing:border-box;margin:0;padding:0}
-.oh{position:relative;width:100%;height:calc(860px * var(--oh-s,1));min-height:460px;overflow:hidden;background:#17120F}
-.oh .oh-bg{position:absolute;inset:0;background:url(/images/rpg-desk-banner.jpg) center/cover no-repeat;opacity:.32;pointer-events:none}
-.oh .oh-vig{position:absolute;inset:0;background:radial-gradient(52% 52% at 50% 60%,rgba(195,162,116,.16) 0%,rgba(23,18,15,.65) 55%,rgba(23,18,15,.98) 100%),linear-gradient(180deg,rgba(23,18,15,.68) 0%,transparent 28%,rgba(23,18,15,.98) 100%);pointer-events:none}
-.oh .oh-stage{position:absolute;left:50%;top:0;width:1440px;height:860px;transform:translateX(-50%) scale(var(--oh-s,1));transform-origin:50% 0;font-family:var(--f-sans),Inter,system-ui,sans-serif;color:#F0E5D5;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
+.oh{position:relative;width:100%;height:calc(920px * var(--oh-s,1) + 76px);min-height:540px;overflow:hidden;background:#17120F}
+.oh .oh-bg{position:absolute;inset:0;background:url(/images/rpg-desk-banner.jpg) center/cover no-repeat;opacity:.32;pointer-events:none;z-index:0}
+.oh .oh-vig{position:absolute;inset:0;background:radial-gradient(52% 52% at 50% 62%,rgba(195,162,116,.16) 0%,rgba(23,18,15,.65) 55%,rgba(23,18,15,.98) 100%),linear-gradient(180deg,rgba(23,18,15,.72) 0%,transparent 28%,rgba(23,18,15,.98) 100%);pointer-events:none;z-index:0}
+.oh .oh-stage{position:absolute;left:50%;top:76px;width:1440px;height:920px;transform:translateX(-50%) scale(var(--oh-s,1));transform-origin:50% 0;font-family:var(--f-sans),Inter,system-ui,sans-serif;color:#F0E5D5;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400;z-index:1}
 .oh a,.oh button{color:inherit;text-decoration:none}
 .oh .abs{position:absolute}
 
-/* headline */
-.oh .eyebrow{left:0;right:0;top:112px;text-align:center;font-family:var(--f-mono),monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#C3A274}
-.oh .h1{left:0;right:0;top:144px;text-align:center;font-family:var(--f-display),Georgia,serif;color:#F0E5D5;text-shadow:0 8px 34px rgba(0,0,0,.7)}
-.oh .h1 .l1{display:block;font-weight:500;font-size:84px;line-height:84px;letter-spacing:-.025em}
-.oh .h1 .l2{display:block;font-family:var(--f-accent),Georgia,serif;font-style:italic;font-weight:500;font-size:86px;line-height:84px;color:#C3A274;letter-spacing:-.015em}
-.oh .sub{left:0;right:0;top:330px;text-align:center;font-size:16.5px;line-height:24px;color:#B7A48F}
-.oh .btn{top:398px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-mono),monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+/* headline — kept cleanly above the 3D scene and clear of floating cards */
+.oh .eyebrow{left:0;right:0;top:28px;z-index:5;text-align:center;font-family:var(--f-mono),monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#C3A274}
+.oh .h1{left:0;right:0;top:62px;z-index:5;text-align:center;font-family:var(--f-display),Georgia,serif;color:#F0E5D5;text-shadow:0 8px 34px rgba(0,0,0,.78);padding:0 120px}
+.oh .h1 .l1{display:block;font-weight:500;font-size:76px;line-height:1.06;letter-spacing:-.025em}
+.oh .h1 .l2{display:block;font-family:var(--f-accent),Georgia,serif;font-style:italic;font-weight:500;font-size:80px;line-height:1.12;color:#C3A274;letter-spacing:-.015em;padding-bottom:4px}
+.oh .sub{left:0;right:0;top:250px;z-index:5;text-align:center;font-size:16.5px;line-height:25px;color:#B7A48F;padding:0 240px}
+.oh .btn{top:324px;z-index:5;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-mono),monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
 .oh .btn:hover{transform:translateY(-2px)}
 .oh .go{left:50%;transform:translateX(-106%);padding:0 28px;background:#F0E5D5;color:#17120F;border:0;box-shadow:0 12px 28px -10px rgba(195,162,116,.45)}
 .oh .go:hover{transform:translateX(-106%) translateY(-2px);background:#C3A274;border-color:#C3A274}
 .oh .watch{left:50%;transform:translateX(8%);padding:0 26px;background:rgba(36,26,20,.82);color:#F0E5D5;border:0;box-shadow:0 8px 22px -10px rgba(0,0,0,.6)}
 .oh .watch:hover{transform:translateX(8%) translateY(-2px);background:rgba(48,34,25,.95)}
 
-/* centre: Sion surrounded by 3D orbit of curved archive cards */
-.oh .scene{left:0;top:0;width:1440px;height:860px;perspective:1980px;perspective-origin:720px 660px;pointer-events:none}
+/* centre: full-body chibi Sion surrounded by clickable 3D social orbit */
+.oh .scene{left:0;top:0;width:1440px;height:920px;z-index:2;perspective:1980px;perspective-origin:720px 675px;pointer-events:none}
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
-.oh .sion-center{position:absolute;left:50%;top:476px;height:315px;width:auto;transform:translateX(-50%) translateZ(0);object-fit:contain;filter:drop-shadow(0 22px 44px rgba(0,0,0,.8))}
-.oh .ringwrap{position:absolute;left:720px;top:635px;width:0;height:0;transform-style:preserve-3d}
-.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateZ(-2.6deg)}
+.oh .sion-center{position:absolute;left:50%;top:418px;height:430px;width:auto;transform:translateX(-50%) translateZ(0);object-fit:contain;filter:drop-shadow(0 24px 46px rgba(0,0,0,.82));pointer-events:none;user-select:none}
+.oh .ringwrap{position:absolute;left:720px;top:650px;width:0;height:0;transform-style:preserve-3d}
+.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15deg) rotateZ(-2.2deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.oh .path{position:absolute;border-radius:50%;box-shadow:none;clip-path:inset(0 0 50% 0)}
-.oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
-.oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
-.oh .pn.glass{background:linear-gradient(115deg,rgba(48,34,25,.92),rgba(36,26,20,.96) 50%,rgba(68,49,38,.88));box-shadow:0 16px 36px rgba(0,0,0,.38)}
-.oh .pn.tile{background:#241A14 center/cover no-repeat;box-shadow:0 16px 36px rgba(0,0,0,.42)}
-.oh .pn.drk{background:linear-gradient(90deg,#1b130f,#3a291f 65%,#5e4532);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.oh .path{position:absolute;border-radius:50%;box-shadow:none;clip-path:inset(0 0 50% 0);pointer-events:none}
+.oh .st{position:absolute;overflow:hidden;transition:opacity .45s ease;pointer-events:none}
+.oh .pnl:not(.bk) .st{pointer-events:auto}
+.oh .pnl a.pn-slice{display:block;position:absolute;inset:0;cursor:pointer;text-decoration:none;pointer-events:auto}
+.oh .pnl.bk a.pn-slice{pointer-events:none;cursor:default}
+.oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease,filter .25s ease}
+.oh .pn.glass{background:linear-gradient(115deg,rgba(48,34,25,.94),rgba(36,26,20,.97) 52%,rgba(68,49,38,.9));border:1px solid rgba(195,162,116,.34);box-shadow:0 16px 36px rgba(0,0,0,.44)}
+.oh .pnl:not(.bk):hover .pn.glass,.oh .pnl:not(.bk):focus-within .pn.glass{border-color:rgba(240,229,213,.85);box-shadow:0 18px 42px rgba(195,162,116,.28);filter:brightness(1.08)}
 .oh .pn .ct{position:absolute;inset:0;transition:opacity .35s}
 .oh .bk .pn .ct{opacity:0}
-.oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:rgba(36,26,20,.88)!important;box-shadow:none!important}
-.oh .pn i{position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:8px;display:grid;place-items:center;border:0;background:linear-gradient(145deg,#C3A274,#95764C);color:#17120F;font-style:normal;font-size:13px;font-weight:700}
-.oh .pn b{position:absolute;left:56px;font-family:var(--f-display),Georgia,serif;font-size:19px;font-weight:500;letter-spacing:-.01em;color:#F0E5D5;line-height:20px}
-.oh .pn small{position:absolute;left:56px;font-family:var(--f-mono),monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#C3A274;white-space:nowrap}
+.oh .bk .pn{background:rgba(36,26,20,.82)!important;border-color:rgba(149,118,76,.14)!important;box-shadow:none!important}
+.oh .pn i{position:absolute;left:16px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:9px;display:grid;place-items:center;border:0;background:linear-gradient(145deg,#C3A274,#95764C);color:#17120F;font-style:normal}
+.oh .pn i svg{width:17px;height:17px;display:block}
+.oh .pn b{position:absolute;left:58px;font-family:var(--f-display),Georgia,serif;font-size:18px;font-weight:500;letter-spacing:-.01em;color:#F0E5D5;line-height:20px;white-space:nowrap}
+.oh .pn small{position:absolute;left:58px;font-family:var(--f-mono),monospace;font-size:9.5px;letter-spacing:.06em;color:#C3A274;white-space:nowrap}
+.oh .pn em.arr{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:#C3A274;opacity:.85}
 
-.oh .lines{left:0;top:0;width:1440px;height:860px;pointer-events:none;overflow:visible}
+.oh .lines{left:0;top:0;width:1440px;height:920px;z-index:1;pointer-events:none;overflow:visible}
 .oh .lines path{fill:none;stroke:rgba(149,118,76,.32);stroke-width:1.1}
 .oh .lines .pulse{stroke:#C3A274;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:26 600;animation:oh-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.2s infinite both}
 .oh .lines .pulse.r{animation-delay:4s}
 
-/* floating luxury archive cards */
-.oh .card{position:absolute;border-radius:20px;background:rgba(36,26,20,.88);border:0;box-shadow:0 22px 44px -18px rgba(0,0,0,.72);backdrop-filter:blur(8px)}
-.oh .cardL{left:108px;top:290px;width:210px;height:184px;transform:rotate(-5deg)}
-.oh .cardR{left:1124px;top:338px;width:206px;height:180px;transform:rotate(6deg)}
+/* floating luxury archive cards — positioned cleanly outside headline area */
+.oh .card{position:absolute;z-index:4;border-radius:20px;background:rgba(36,26,20,.88);border:0;box-shadow:0 22px 44px -18px rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.oh .cardL{left:56px;top:400px;width:210px;height:184px;transform:rotate(-5deg)}
+.oh .cardR{left:1174px;top:424px;width:206px;height:180px;transform:rotate(6deg)}
 .oh .cardL .wave{position:absolute;left:26px;top:26px;width:34px;height:34px;border-radius:50%;background:rgba(195,162,116,.15);border:0;display:flex;align-items:center;justify-content:center;gap:2.4px}
 .oh .wave b{width:2px;border-radius:2px;background:#C3A274;animation:oh-eq 1.2s ease-in-out infinite}
 .oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:15px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
@@ -65,20 +83,20 @@ const ORBIT_CSS = `
 .oh .stack i.plus{background:#C3A274;color:#17120F;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;box-shadow:0 0 0 2px #241A14}
 
 /* rotating seal badge */
-.oh .badge{left:1255px;top:155px;width:92px;height:92px}
+.oh .badge{left:1278px;top:52px;width:92px;height:92px;z-index:4;pointer-events:none}
 .oh .badge .orb{width:92px;height:92px;animation:oh-spin 24s linear infinite}
 .oh .badge text{font-family:var(--f-mono),monospace;font-size:8.2px;font-weight:500;letter-spacing:.2em;fill:#C3A274}
 .oh .badge .star{position:absolute;left:31.5px;top:31.5px;width:29px;height:29px}
 
 /* corner annotations */
-.oh .tl-line{left:84px;top:705px;width:30px;height:1.5px;background:#95764C}
-.oh .trusted{left:84px;top:720px;font-family:var(--f-mono),monospace;font-size:12px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:#B7A48F}
-.oh .avs{left:84px;top:768px;display:flex}
+.oh .tl-line{left:84px;top:765px;width:30px;height:1.5px;background:#95764C;z-index:4}
+.oh .trusted{left:84px;top:780px;z-index:4;font-family:var(--f-mono),monospace;font-size:12px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:#B7A48F}
+.oh .avs{left:84px;top:828px;display:flex;z-index:4}
 .oh .avs i{width:34px;height:34px;border-radius:50%;background:#302219 center/cover;box-shadow:0 0 0 2px #17120F;margin-right:-8px}
 .oh .avs i.plus{background:#A85E43;color:#F0E5D5;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
-.oh .br-star{left:1265px;top:710px;width:22px;height:24px}
-.oh .br-line{left:1224px;top:748px;width:28px;height:1.5px;background:#95764C}
-.oh .calm{left:1264px;top:742px;font-family:var(--f-mono),monospace;font-size:12px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:#B7A48F}
+.oh .br-star{left:1265px;top:772px;width:22px;height:24px;z-index:4}
+.oh .br-line{left:1224px;top:810px;width:28px;height:1.5px;background:#95764C;z-index:4}
+.oh .calm{left:1264px;top:804px;z-index:4;font-family:var(--f-mono),monospace;font-size:12px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:#B7A48F}
 
 /* motion */
 @keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
@@ -123,40 +141,62 @@ const SION_AVATARS = [
   "/images/sion-portrait.jpg",
 ];
 
-type Panel = [number, number, number, number, string, any?];
-const PANELS: Panel[] = [
-  [-18, 34, -30, 82, "card", ["✦", "Archive", "Official Story"]],
-  [-4, 30, 96, 74, "card", ["◇", "Gallery", "Portraits & Art"]],
-  [46, 36, 40, 74, "card", ["♡", "Support", "Be Part of It"]],
-  [-42, 28, 82, 88, "tile", "/images/sion-lily.jpg"],
-  [44, 28, 148, 76, "tile", "/images/banner.jpg"],
-  [-102, 24, -26, 88, "card", ["◈", "Portfolio", "Creations"]],
-  [112, 22, -20, 86, "drk"],
-  [-106, 22, 86, 72, "tile", "/images/sion-portrait.jpg"],
-  [-128, 18, 70, 76, "glass"],
-  [116, 25, 114, 72, "card", ["✧", "Merch", "Collections"]],
-  [150, 22, -28, 88, "card", ["◆", "Connect", "Socials"]],
-  [178, 26, 68, 82, "tile", "/images/sion-full.png"],
-  [-150, 22, -24, 92, "glass"],
-  [-175, 18, 142, 52, "glass"],
-];
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-function renderPanelInner(kind: string, extra: any, W: string, H: number) {
-  if (kind === "card") {
-    return (
-      `<div class="pn glass" style="width:${W}px;height:${H}px">` +
-      `<div class="ct"><i>${extra[0]}</i>` +
-      `<b style="top:${H / 2 - 20}px">${extra[1]}</b>` +
-      `<small style="top:${H / 2 + 5}px">${extra[2]}</small></div></div>`
-    );
+function getSocialIconSvg(platform: string) {
+  const key = platform.toLowerCase();
+  if (key.includes("tiktok")) {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`;
   }
-  if (kind === "tile") {
-    return (
-      `<div class="pn tile" style="width:${W}px;height:${H}px;` +
-      `background-image:url(${extra});background-position:50% 22%"></div>`
-    );
+  if (key.includes("youtube")) {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.75 15.5v-7L16 12l-6.25 3.5z"/></svg>`;
   }
-  return `<div class="pn ${kind}" style="width:${W}px;height:${H}px"></div>`;
+  if (key.includes("instagram")) {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 3.68A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-11.84a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>`;
+  }
+  if (key.includes("mail") || key.includes("email")) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+  }
+  if (key.includes("sociabuzz")) {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+}
+
+function buildOrbitSocialSlots(items: OrbitSocialItem[]) {
+  const source = items.length > 0 ? items : DEFAULT_ORBIT_SOCIALS;
+  const targetCount = Math.max(8, source.length);
+  const step = 360 / targetCount;
+  const arc = Math.min(34, Math.max(24, step - 9));
+  const yOffsets = [-22, 62, 18, 96, -14, 72, 28, 86];
+  const heights = [76, 74, 78, 72, 76, 74, 78, 72];
+
+  return Array.from({ length: targetCount }, (_, i) => ({
+    phi: -20 + i * step,
+    arc,
+    y: yOffsets[i % yOffsets.length],
+    H: heights[i % heights.length],
+    social: source[i % source.length],
+  }));
+}
+
+function renderSocialPanelInner(social: OrbitSocialItem, W: string, H: number) {
+  const icon = getSocialIconSvg(social.platform);
+  const title = escapeHtml(social.platform);
+  const handle = escapeHtml(social.username || "Official Channel");
+  return (
+    `<div class="pn glass" style="width:${W}px;height:${H}px">` +
+    `<div class="ct"><i>${icon}</i>` +
+    `<b style="top:${H / 2 - 20}px">${title}</b>` +
+    `<small style="top:${H / 2 + 5}px">${handle}</small>` +
+    `<em class="arr" aria-hidden="true">↗</em></div></div>`
+  );
 }
 
 export interface OrbitHeroProps {
@@ -167,6 +207,7 @@ export interface OrbitHeroProps {
   primaryCta?: string;
   secondaryCta?: string;
   centerImage?: string;
+  socialLinks?: OrbitSocialItem[];
   ringSeconds?: number;
   onPrimaryClick?: () => void;
   className?: string;
@@ -178,9 +219,10 @@ export function OrbitHero({
   titleLine2 = "Sion Seoryu.",
   subtitle = "A little universe, where stories, creativity,\nand imagination come together.",
   primaryCta = "About Sion · Open Book",
-  secondaryCta = "Support Sion ♡",
-  centerImage = "/images/sion-chibi-closeup.png",
-  ringSeconds = 44,
+  secondaryCta = "Connect & Socials ↓",
+  centerImage = "/images/sion-full.png",
+  socialLinks = DEFAULT_ORBIT_SOCIALS,
+  ringSeconds = 42,
   onPrimaryClick,
   className,
 }: OrbitHeroProps) {
@@ -199,33 +241,40 @@ export function OrbitHero({
     return () => ro.disconnect();
   }, []);
 
-  // Build 3D curved cylinder ring of panels around Sion
+  // Build clickable 3D curved cylinder ring of Sion's social links
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
     const spin = spinRef.current;
     if (!rootEl || !spin) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const R = 350;
+    const R = 368;
     const MAXSTEP = 3.4;
     const SPEED = 360 / ringSeconds;
+    const slots = buildOrbitSocialSlots(socialLinks);
 
     spin.innerHTML = "";
     spin.parentNode?.querySelector(".path")?.remove();
 
     const path = document.createElement("div");
     path.className = "path";
-    path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-52px) rotateX(90deg)`;
+    path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-48px) rotateX(90deg)`;
     spin.parentNode?.insertBefore(path, spin);
 
-    const panels = PANELS.map((p) => {
-      const [phi, arc, y, H, k, extra] = p;
+    let paused = false;
+    const panels = slots.map((slot) => {
+      const { phi, arc, y, H, social } = slot;
       const n = Math.ceil(arc / MAXSTEP);
       const d = arc / n;
       const rad = Math.PI / 180;
       const W = R * arc * rad;
       const slice = W / n;
       const chord = 2 * R * Math.sin((d * rad) / 2) + 1.2;
+
+      const isMail = social.external_url.startsWith("mailto:");
+      const href = escapeHtml(social.external_url);
+      const label = escapeHtml(`Open Sion's ${social.platform}${social.username ? ` (${social.username})` : ""}`);
+      const targetAttr = isMail ? "" : ` target="_blank" rel="noopener noreferrer"`;
 
       const el = document.createElement("div");
       el.className = "pnl";
@@ -236,15 +285,23 @@ export function OrbitHero({
           `<div class="st" style="width:${chord.toFixed(2)}px;height:${H}px;` +
           `left:${(-chord / 2).toFixed(2)}px;top:${y - H / 2}px;` +
           `transform:rotateY(${a.toFixed(3)}deg) translateZ(${(R * Math.cos((d * rad) / 2)).toFixed(2)}px)">` +
+          `<a class="pn-slice" href="${href}"${targetAttr} aria-label="${label}">` +
           `<div style="position:absolute;top:0;left:${(-(i * slice) - (chord - slice) / 2).toFixed(2)}px">` +
-          renderPanelInner(k, extra, W.toFixed(1), H) +
-          `</div></div>`;
+          renderSocialPanelInner(social, W.toFixed(1), H) +
+          `</div></a></div>`;
       }
       el.innerHTML = html;
+      el.addEventListener("mouseenter", () => {
+        paused = true;
+      });
+      el.addEventListener("mouseleave", () => {
+        paused = false;
+      });
       spin.appendChild(el);
       return { el, phi, back: null as boolean | null };
     });
 
+    let angle = 0;
     const place = (a: number) => {
       spin.style.transform = `rotateY(${a.toFixed(2)}deg)`;
       panels.forEach((p) => {
@@ -260,9 +317,14 @@ export function OrbitHero({
     if (prefersReduced) return () => path.remove();
 
     let raf = 0;
-    const t0 = performance.now();
+    let last = performance.now();
     const tick = (now: number) => {
-      place(((now - t0) / 1000) * SPEED);
+      const dt = (now - last) / 1000;
+      last = now;
+      if (!paused) {
+        angle += dt * SPEED;
+        place(angle);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -270,7 +332,7 @@ export function OrbitHero({
       cancelAnimationFrame(raf);
       path.remove();
     };
-  }, [ringSeconds]);
+  }, [ringSeconds, socialLinks]);
 
   const subLines = subtitle.split("\n");
 
@@ -303,20 +365,20 @@ export function OrbitHero({
         <button type="button" className="abs btn go" onClick={onPrimaryClick}>
           {primaryCta}
         </button>
-        <a className="abs btn watch" href="#support">
+        <a className="abs btn watch" href="#connect">
           {secondaryCta}
         </a>
 
-        <svg className="abs lines" viewBox="0 0 1440 860" aria-hidden="true">
-          <path className="base" style={{ "--len": "240" } as CSSProperties} d="M214 456C214 525 270 590 420 604" />
-          <path className="base" style={{ "--len": "230" } as CSSProperties} d="M1226 510C1220 572 1170 618 1018 634" />
-          <path className="pulse" d="M214 456C214 525 270 590 420 604" />
-          <path className="pulse r" d="M1226 510C1220 572 1170 618 1018 634" />
+        <svg className="abs lines" viewBox="0 0 1440 920" aria-hidden="true">
+          <path className="base" style={{ "--len": "240" } as CSSProperties} d="M214 556C214 612 270 652 385 660" />
+          <path className="base" style={{ "--len": "230" } as CSSProperties} d="M1226 588C1220 632 1170 660 1055 666" />
+          <path className="pulse" d="M214 556C214 612 270 652 385 660" />
+          <path className="pulse r" d="M1226 588C1220 632 1170 660 1055 666" />
         </svg>
 
         <div className="abs scene">
           <div className="world">
-            <img className="sion-center" src={centerImage} alt="Official chibi close-up portrait of Sion Seoryu" />
+            <img className="sion-center" src={centerImage} alt="Official full-body chibi of Sion Seoryu" />
             <div className="ringwrap">
               <div className="orb">
                 <div className="spin" ref={spinRef} />
