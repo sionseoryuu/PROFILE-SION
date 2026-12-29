@@ -19,18 +19,28 @@ export default async function Home() {
   const socials = links.items.filter((s) => s.external_url?.startsWith("https://"));
   return (
     <>
-    <section className="cover">
-      <span>{h.tagline || "Content creator"}</span>
-      <h1>{h.title || "Sion Seoryuu"}</h1>
-      <p>{h.bio || "A personal space for creativity, stories, projects, and everything I love to share."}</p>
-      <a className="btn pill" href="#portfolio">{h.button || "Portfolio"} ↓</a>
-      <div className="row icons">
-        {socials.map((s) => {
-          const Icon = icons[s.platform?.toLowerCase() ?? ""] ?? FaLink;
-          return <a key={s.id} href={s.external_url!} aria-label={s.platform!} target="_blank" rel="noopener noreferrer"><Icon /></a>;
-        })}
-        <a href="mailto:sionseoryu@gmail.com" aria-label="Email"><FaEnvelope /></a>
-        <a href="#support" aria-label="Support Sion"><FaHeart /></a>
+    <section className="stage">
+      <h1 className="sr-only">Sion Seoryuu</h1>
+      <div className="art">
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/images/banner.jpg" />
+          <img src="/images/hero-bg.jpg" alt="Ilustrasi Sion dengan bunga lili" fetchPriority="high" />
+        </picture>
+        <img className="hero-logo" src="/images/logo.png" alt="" />
+        <div className="embers" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
+      </div>
+      <div className="intro">
+        <span>{h.tagline || "Content creator"}</span>
+        <p>{h.bio || "A personal space for creativity, stories, projects, and everything I love to share."}</p>
+        <a className="btn solid pill" href="#portfolio">{h.button || "Portfolio"} ↓</a>
+        <div className="row icons">
+          {socials.map((s) => {
+            const Icon = icons[s.platform?.toLowerCase() ?? ""] ?? FaLink;
+            return <a key={s.id} href={s.external_url!} aria-label={s.platform!} target="_blank" rel="noopener noreferrer"><Icon /></a>;
+          })}
+          <a href="mailto:sionseoryu@gmail.com" aria-label="Email"><FaEnvelope /></a>
+          <a href="#support" aria-label="Support Sion"><FaHeart /></a>
+        </div>
       </div>
     </section>
     {sorted.map((c) => (

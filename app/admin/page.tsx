@@ -10,7 +10,7 @@ const db = url && key ? createClient(url, key) : null;
 type Row = Record<string, any>;
 type Tab = { table: string; fields: string[]; status?: string[] };
 const tabs: Record<string, Tab> = {
-  "Teks beranda": { table: "site_settings", fields: ["tagline", "title", "bio", "button"] },
+  "Teks beranda": { table: "site_settings", fields: ["tagline", "bio", "button"] },
   "Link sosmed": { table: "social_links", fields: ["platform", "external_url", "display_order", "is_active"] },
   Donasi: { table: "donation_platforms", fields: ["name", "description", "external_url", "display_order", "is_active"] },
   Produk: { table: "products", fields: ["name", "description", "price", "cover_image", "purchase_url", "status"], status: ["coming_soon", "preorder", "available", "sold_out", "archived"] },
