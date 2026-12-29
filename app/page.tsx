@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { FaTiktok, FaYoutube, FaInstagram, FaEnvelope, FaLink } from "react-icons/fa6";
 import { list, order, sections, safeExternalUrl, type Item } from "@/lib/content";
-import CinematicHero from "@/components/CinematicHero";
+import GrimoireStage from "@/components/GrimoireStage";
 import FantasySectionHeader from "@/components/FantasySectionHeader";
 import OrnamentalFrame from "@/components/OrnamentalFrame";
 import ArtworkGallery from "@/components/ArtworkGallery";
@@ -45,16 +45,17 @@ export default async function Home() {
 
   return (
     <>
-      <CinematicHero
+      <GrimoireStage
         tagline={homeSettings.tagline || "Official Creator Archive"}
         headline={homeSettings.headline || "Welcome to the world of *Sion Seoryu.*"}
         bio={
           homeSettings.bio ||
           "A little universe, where stories, creativity, and imagination come together."
         }
-        primaryButtonLabel={homeSettings.button || "Explore the Universe"}
+        primaryButtonLabel={homeSettings.button || "About Sion · Open Book"}
         heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.jpg"}
         characterImage={homeSettings.hero_character || "/images/sion-hero.png"}
+        profile={content.about?.[0] ?? {}}
       />
 
       {order(homeSettings.order).map((id) => {

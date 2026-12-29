@@ -1994,3 +1994,469 @@ html {
     animation: none !important;
   }
 }
+
+/* ============ AAA CAMERA-DIVE MORPH & 3D OPEN GRIMOIRE BOOK ============ */
+.aaa-desk-camera {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s ease;
+  transform-origin: 18% 78%; /* Focus camera right onto the antique book on the desk */
+}
+
+.aaa-stage.is-camera-diving .aaa-desk-camera {
+  transform: scale(1.85) translate3d(6%, -4%, 0) !important;
+  filter: blur(4px) brightness(0.75);
+}
+
+.aaa-stage.is-camera-diving .aaa-hero-content,
+.aaa-stage.is-camera-diving .hero-scroll-cue,
+.aaa-stage.is-camera-diving .desk-book-hotspot {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+  transition: opacity 0.32s ease, transform 0.4s ease, filter 0.32s ease;
+}
+
+.camera-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 22% 76%, rgba(240, 229, 213, 0.65), rgba(195, 162, 116, 0.25) 38%, transparent 72%);
+  transition: opacity 0.45s ease;
+}
+
+.aaa-stage.is-camera-diving .camera-flash {
+  opacity: 1;
+}
+
+/* Clickable Glowing Hotspot over the leather book on the desk */
+.desk-book-hotspot {
+  display: none;
+  position: absolute;
+  left: 13%;
+  bottom: 15%;
+  z-index: 6;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(23, 18, 15, 0.78);
+  border: 1px solid rgba(195, 162, 116, 0.75);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(195, 162, 116, 0.35);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+@media (min-width: 1024px) {
+  .desk-book-hotspot {
+    display: inline-flex;
+  }
+}
+
+.desk-book-hotspot:hover {
+  transform: scale(1.06) translateY(-2px);
+  background: rgba(48, 34, 25, 0.92);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), 0 0 36px rgba(195, 162, 116, 0.6);
+}
+
+.hotspot-ring {
+  position: absolute;
+  left: 0.4rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  animation: hotspot-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.hotspot-dot {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--champagne), var(--antique));
+  color: var(--espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hotspot-label {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+@keyframes hotspot-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Open 3D Grimoire Overlay */
+.grimoire-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgba(48, 34, 25, 0.72), rgba(14, 10, 8, 0.95));
+  backdrop-filter: blur(10px);
+  animation: backdrop-fade 0.3s ease both;
+}
+
+@keyframes backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.grimoire-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: min(100%, 62rem);
+  max-height: 90svh;
+  overflow-y: auto;
+  background: #2b1d15;
+  border: 6px solid #3c281c;
+  outline: 1px solid var(--champagne);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.85),
+    0 0 60px rgba(195, 162, 116, 0.2),
+    inset 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  perspective: 1400px;
+  animation: book-unfold 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes book-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(18deg) scale(0.72);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+.grimoire-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.85rem;
+  z-index: 10;
+  padding: 0.38rem 0.8rem;
+  background: rgba(23, 18, 15, 0.9);
+  border: 1px solid var(--champagne);
+  color: var(--ivory);
+  font-family: var(--f-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.grimoire-close:hover {
+  background: var(--champagne);
+  color: var(--espresso);
+}
+
+.grimoire-page {
+  position: relative;
+  padding: 2rem 1.75rem;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 250, 240, 0.55), transparent 55%),
+    linear-gradient(135deg, #efe2cf 0%, #e4d2b7 60%, #d8c2a1 100%);
+  color: #241A14;
+  box-shadow: inset 0 0 36px rgba(92, 66, 40, 0.22);
+}
+
+.grimoire-page.left-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.grimoire-spine {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .grimoire-book {
+    grid-template-columns: minmax(0, 0.92fr) 24px minmax(0, 1.08fr);
+    overflow: hidden;
+  }
+  .grimoire-page {
+    padding: 2.35rem 2.25rem;
+    max-height: 86svh;
+    overflow-y: auto;
+  }
+  .grimoire-page.left-page {
+    box-shadow: inset -18px 0 32px rgba(68, 45, 24, 0.25);
+  }
+  .grimoire-page.right-page {
+    box-shadow: inset 18px 0 32px rgba(68, 45, 24, 0.22);
+  }
+  .grimoire-spine {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    background: linear-gradient(90deg, #1b120c, #4b3526 50%, #1b120c);
+    border-inline: 1px solid rgba(195, 162, 116, 0.3);
+  }
+  .spine-ring {
+    width: 18px;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e0c496, #8f6e3f, #4c381f);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.parchment-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(115, 86, 52, 0.35);
+}
+
+.book-kicker {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #7c5c38;
+  text-transform: uppercase;
+}
+
+.book-portrait-frame {
+  position: relative;
+  width: min(100%, 17.5rem);
+  padding: 0.5rem;
+  background: #faf4ea;
+  box-shadow: 0 12px 26px rgba(48, 30, 14, 0.28);
+  transform: rotate(-1.5deg);
+}
+
+.book-portrait-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.photo-tape {
+  position: absolute;
+  width: 2.8rem;
+  height: 0.9rem;
+  background: rgba(195, 162, 116, 0.55);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.photo-tape.tl { top: -0.35rem; left: -0.6rem; transform: rotate(-28deg); }
+.photo-tape.br { bottom: -0.35rem; right: -0.6rem; transform: rotate(-25deg); }
+
+.book-tab-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.book-tab {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #8c6a43;
+  background: rgba(255, 249, 238, 0.55);
+  color: #3c291b;
+  transition: all 0.22s ease;
+}
+
+.book-tab.is-active {
+  background: #2b1d15;
+  color: #f0e5d5;
+  border-color: #2b1d15;
+}
+
+.wax-seal {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #c86f50, #9d4830 62%, #672818 100%);
+  color: #f4e7d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 14px rgba(48, 22, 10, 0.45), inset 0 0 8px rgba(255, 215, 190, 0.25);
+  border: 1px solid rgba(244, 231, 214, 0.35);
+}
+
+.parchment-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.page-flip-in {
+  animation: flip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-12deg) translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateX(0);
+  }
+}
+
+.book-title {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: #1f1510;
+  margin-top: 0.25rem;
+}
+
+.book-role {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c4d35;
+}
+
+.book-divider {
+  color: #967247;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+}
+
+.book-quote {
+  font-family: var(--f-accent), Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #4b3525;
+  line-height: 1.45;
+}
+
+.book-bio {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #35251a;
+}
+
+.book-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(115, 86, 52, 0.3);
+  border-bottom: 1px solid rgba(115, 86, 52, 0.3);
+}
+
+.book-stat-label {
+  display: block;
+  font-family: var(--f-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c5c38;
+}
+
+.book-stats-grid strong {
+  font-size: 0.9rem;
+  color: #1f1510;
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.35rem;
+}
+
+.book-btn {
+  padding: 0.68rem 1.2rem;
+  font-family: var(--f-mono), monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid #3c291b;
+  background: transparent;
+  color: #241A14;
+  transition: all 0.22s ease;
+}
+
+.book-btn.primary {
+  background: #241A14;
+  color: #f0e5d5;
+}
+
+.book-btn:hover {
+  background: #a85e43;
+  border-color: #a85e43;
+  color: #fff;
+}
+
+.book-index {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.book-index button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(115, 86, 52, 0.35);
+  background: rgba(255, 249, 238, 0.5);
+  color: #241A14;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.book-index button:hover {
+  background: #241A14;
+  color: #f0e5d5;
+  transform: translateX(4px);
+}
+
+.book-index span {
+  font-family: var(--f-mono), monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+.book-index em {
+  color: inherit;
+  font-style: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grimoire-book,
+  .page-flip-in,
+  .hotspot-ring {
+    animation: none !important;
+  }
+}
