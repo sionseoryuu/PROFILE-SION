@@ -18,8 +18,9 @@ export default async function Home() {
   const headline = (h.headline || "A little world of *stories,* made with imagination.").split("*");
   return (
     <>
-    <section className="hero">
-      <div className="copy">
+    <section className="stage">
+      <img className="banner" src="/images/banner.jpg" alt="Banner resmi Sion dengan bunga lili" width={1920} height={1080} fetchPriority="high" />
+      <div className="lead">
         <span className="meta">{h.tagline || "Welcome to my universe"}</span>
         <h1>{headline.map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</h1>
         <p>{h.bio || "A place for creativity, stories, projects, and everything I love to share."}</p>
@@ -27,10 +28,6 @@ export default async function Home() {
           <a className="btn solid" href="#portfolio">{h.button || "Explore my world"}</a>
           <a className="btn" href="#support">Support Sion</a>
         </div>
-      </div>
-      <div className="figure"><img src="/images/sion-hero.png" alt="Sion berdiri dengan rompi cokelat" fetchPriority="high" /></div>
-      <div className="bar">
-        <a href="#character">Scroll to explore ↓</a>
         <div className="row icons">
           {socials.map((s) => {
             const Icon = icons[s.platform?.toLowerCase() ?? ""] ?? FaLink;
