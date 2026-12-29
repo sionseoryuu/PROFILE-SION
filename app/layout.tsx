@@ -11,18 +11,14 @@ export const metadata = {
   description: "A little universe, created by Sion.",
 };
 
-const links = Object.entries(sections).map(([slug, s]) => (
-  <Link key={slug} href={`/${slug}`}>{s.title}</Link>
-));
-
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <header>
           <Link href="/" className="mark">Sion Seoryuu</Link>
-          <details><summary>Menu</summary><nav>{links}</nav></details>
-          <nav className="desk">{links}</nav>
+          <nav>{Object.entries(sections).map(([id, x]) => <a key={id} href={`/#${id}`}>{x.title}</a>)}</nav>
+          <Link href="/admin" className="btn login">Login</Link>
         </header>
         <main>{children}</main>
         <footer>A little universe, created by Sion. © {new Date().getFullYear()}<br /><a href="mailto:sionseoryu@gmail.com">sionseoryu@gmail.com</a></footer>
