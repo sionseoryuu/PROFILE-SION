@@ -29,3 +29,17 @@ footer{padding:2rem 5vw;border-top:1px solid var(--line);color:var(--muted)}
 .cover p{max-width:34rem}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
 @media(min-width:768px){.cover{justify-content:center;background:linear-gradient(rgba(23,18,15,.55),rgba(23,18,15,.55)),url(/images/hero-bg.jpg) center/cover}}
+.cover span{color:var(--soft);letter-spacing:.2em}
+.pill{border-radius:999px;padding-inline:2.5rem}
+.icons{font-size:1.5rem;gap:1.75rem}
+.thumb{width:100%;max-width:24rem;margin-bottom:1rem}
+.admin{grid-template-columns:minmax(0,36rem)}
+.admin h1{font-size:2.5rem}
+.admin form,.admin label{display:grid;gap:.5rem}
+.admin form{gap:1rem}
+.admin input,.admin textarea,.admin select{background:var(--surface);border:1px solid var(--line);padding:.7rem;color:var(--text);width:100%}
+.admin input[type=checkbox]{width:1.5rem;height:1.5rem}
+.admin img{max-width:12rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tabs button{border:1px solid var(--line);padding:.5rem .9rem;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--soft);color:var(--bg)}

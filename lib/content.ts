@@ -27,5 +27,5 @@ export async function list(table: string): Promise<{ items: Item[]; note?: strin
   if (!url || !key) return { items: fallback[table] ?? [], note: "Database belum dikonfigurasi." };
   const { data, error } = await createClient(url, key).from(table).select("*");
   if (error) return { items: fallback[table] ?? [], note: "Konten belum bisa dimuat." };
-  return { items: data.length ? (data as Item[]) : (fallback[table] ?? []) };
+  return { items: data as Item[] };
 }

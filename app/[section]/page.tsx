@@ -25,8 +25,10 @@ export default async function Page({ params }: Props) {
       <ul>
         {items.map((i) => (
           <li key={i.id}>
+            {i.cover_image?.startsWith("https://") && <img className="thumb" src={i.cover_image} alt="" loading="lazy" />}
             <h2>{i.title ?? i.name ?? i.display_name ?? i.platform}</h2>
             <p>{i.description ?? i.biography}</p>
+            {i.price != null && <p>Rp {Number(i.price).toLocaleString("id-ID")}</p>}
             {(i.external_url ?? i.purchase_url)?.startsWith("https://") && (
               <a href={(i.external_url ?? i.purchase_url)!} rel="noopener noreferrer" target="_blank">Buka tautan</a>
             )}
