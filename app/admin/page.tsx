@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { order, sections } from "@/lib/content";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -15,6 +16,7 @@ const tabs: Record<string, Tab> = {
   Produk: { table: "products", fields: ["name", "description", "price", "cover_image", "purchase_url", "status"], status: ["coming_soon", "preorder", "available", "sold_out", "archived"] },
   Portfolio: { table: "portfolio_projects", fields: ["title", "category", "description", "cover_image", "external_url", "status"], status: ["draft", "published"] },
   Aktivitas: { table: "activities", fields: ["title", "description", "activity_date", "cover_image", "external_url", "status"], status: ["draft", "published"] },
+  "Tata letak": { table: "site_settings", fields: [] },
   About: { table: "profiles", fields: ["display_name", "biography"] },
 };
 const labels: Row = { tagline: "Label kecil", title: "Judul", bio: "Deskripsi singkat", button: "Teks tombol", platform: "Platform", external_url: "Link (https://)", purchase_url: "Link beli (https://)", display_order: "Urutan", is_active: "Tampilkan", name: "Nama", description: "Deskripsi", price: "Harga (Rp)", cover_image: "Gambar", status: "Status", category: "Kategori", activity_date: "Tanggal", display_name: "Nama", biography: "Biografi" };
@@ -96,6 +98,13 @@ export default function Admin() {
     setMsg("Tersimpan. Website diperbarui dalam sekitar 1 menit.");
   }
 
+  function move(i: number, step: number) {
+    const ids = order(edit?.order);
+    [ids[i], ids[i + step]] = [ids[i + step], ids[i]];
+    setEdit({ ...edit, order: ids });
+    setMsg("Ketuk Simpan untuk menerapkan urutan.");
+  }
+
   async function remove(id: string) {
     if (!window.confirm("Hapus data ini?")) return;
     const { error } = await db!.from(t.table).delete().eq("id", id);
@@ -119,6 +128,13 @@ export default function Admin() {
       ))}</ul>}
       {edit && (
         <form onSubmit={save}>
+          {tab === "Tata letak" && order(edit.order).map((id, i, all) => (
+            <div key={id} className="order">
+              <span>{sections[id].title}</span>
+              <button type="button" aria-label={`Naikkan ${sections[id].title}`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
+              <button type="button" aria-label={`Turunkan ${sections[id].title}`} disabled={i === all.length - 1} onClick={() => move(i, 1)}>↓</button>
+            </div>
+          ))}
           {t.fields.map((f) => (
             <label key={f}>{labels[f]}
               {f === "status" ? (

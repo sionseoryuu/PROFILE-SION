@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { sections } from "@/lib/content";
+import { list, order, sections } from "@/lib/content";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-serif" });
@@ -11,13 +11,15 @@ export const metadata = {
   description: "A little universe, created by Sion.",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const settings = await list("site_settings");
+  const home = settings.items.find((r) => r.setting_key === "home")?.setting_value as unknown as { order?: unknown } | undefined;
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <header>
           <Link href="/" className="mark">Sion Seoryuu</Link>
-          <nav>{Object.entries(sections).map(([id, x]) => <a key={id} href={`/#${id}`}>{x.title}</a>)}</nav>
+          <nav>{order(home?.order).map((id) => <a key={id} href={`/#${id}`}>{sections[id].title}</a>)}</nav>
           <Link href="/admin" className="btn login">Login</Link>
         </header>
         <main>{children}</main>

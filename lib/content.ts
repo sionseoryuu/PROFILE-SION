@@ -29,3 +29,12 @@ export async function list(table: string): Promise<{ items: Item[]; note?: strin
   if (error) return { items: fallback[table] ?? [], note: "Konten belum bisa dimuat." };
   return { items: data as Item[] };
 }
+
+export type SectionId = keyof typeof sections;
+
+// Urutan tersimpan dari admin; kategori yang belum tercatat ditaruh di akhir.
+export function order(saved: unknown): SectionId[] {
+  const ids = Object.keys(sections) as SectionId[];
+  const valid = (Array.isArray(saved) ? saved : []).filter((x): x is SectionId => ids.includes(x));
+  return [...new Set([...valid, ...ids])];
+}
