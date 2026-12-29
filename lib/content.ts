@@ -14,10 +14,18 @@ export const sections = {
 
 export type Item = Record<string, string | null>;
 
+export const socials: Item[] = [
+  { id: "tt", platform: "TikTok", external_url: "https://www.tiktok.com/@sionseoryuu" },
+  { id: "yt", platform: "YouTube", external_url: "https://youtube.com/@sionseoryuu" },
+  { id: "ig", platform: "Instagram", external_url: "https://www.instagram.com/sionseoryuu" },
+];
+const donate: Item[] = [{ id: "sb", name: "Sociabuzz", external_url: "https://sociabuzz.com/sionseoryu/tribe" }];
+const fallback: Record<string, Item[]> = { social_links: socials, donation_platforms: donate };
+
 // RLS membatasi hasil ke konten publik saja.
 export async function list(table: string): Promise<{ items: Item[]; note?: string }> {
-  if (!url || !key) return { items: [], note: "Database belum dikonfigurasi." };
+  if (!url || !key) return { items: fallback[table] ?? [], note: "Database belum dikonfigurasi." };
   const { data, error } = await createClient(url, key).from(table).select("*");
-  if (error) return { items: [], note: "Konten belum bisa dimuat." };
-  return { items: data as Item[] };
+  if (error) return { items: fallback[table] ?? [], note: "Konten belum bisa dimuat." };
+  return { items: data.length ? (data as Item[]) : (fallback[table] ?? []) };
 }

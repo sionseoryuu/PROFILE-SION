@@ -25,3 +25,7 @@ li{border-top:1px solid var(--line);padding:1.5rem 0}
 footer{padding:2rem 5vw;border-top:1px solid var(--line);color:var(--muted)}
 @media(min-width:768px){.hero{grid-template-columns:1.2fr 1fr;align-items:center;min-height:80vh}.window{order:0}.actions{flex-direction:row}}
 @media(min-width:1024px){.desk{display:flex}details{display:none}}
+.cover{min-height:85svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:1.25rem;padding:3rem 5vw;background:linear-gradient(rgba(23,18,15,.15),rgba(23,18,15,.95) 80%),url(/images/hero-bg.jpg) 78% top/cover}
+.cover p{max-width:34rem}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+@media(min-width:768px){.cover{justify-content:center;background:linear-gradient(rgba(23,18,15,.55),rgba(23,18,15,.55)),url(/images/hero-bg.jpg) center/cover}}
