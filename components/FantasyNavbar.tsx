@@ -28,7 +28,7 @@ export default function FantasyNavbar({ items }: { items: { id: string; title: s
   return (
     <header className={`fantasy-nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
       <Link href="/" className="nav-brand" aria-label="Sion Seoryu Home">
-        <img src="/images/logo.png" alt="Sion Seoryu" className="nav-logo" />
+        <img src="/images/logo.webp" alt="Sion Seoryu" className="nav-logo" />
       </Link>
 
       <nav id="fantasy-menu" className={`nav-links ${open ? "open" : ""}`} aria-label="Primary Navigation">

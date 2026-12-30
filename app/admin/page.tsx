@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { order, sections } from "@/lib/content";
+import { convertImageToWebp } from "@/lib/convertToWebp";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -208,15 +209,24 @@ export default function Admin() {
     if (!allowed.includes(file.type)) return setMsg("Only PNG, JPEG, or WebP images are allowed.");
     if (file.size > 5 * 1024 * 1024) return setMsg("Maximum image size is 5 MB.");
     setBusy(true);
-    setMsg("Uploading image…");
-    const ext = file.name.split(".").pop() || "png";
-    const path = `${crypto.randomUUID()}.${ext}`;
-    const { error } = await db.storage.from("media").upload(path, file);
+    setMsg("Optimizing to WebP & uploading…");
+    let webpFile: File;
+    try {
+      webpFile = await convertImageToWebp(file, { quality: 0.84, maxDimension: 1920 });
+    } catch (err) {
+      setBusy(false);
+      return setMsg(err instanceof Error ? err.message : "Failed to convert image to WebP.");
+    }
+    const path = `${crypto.randomUUID()}.webp`;
+    const { error } = await db.storage.from("media").upload(path, webpFile, {
+      contentType: "image/webp",
+    });
     setBusy(false);
     if (error) return setMsg(error.message);
     const publicUrl = db.storage.from("media").getPublicUrl(path).data.publicUrl;
     setEdit((prev) => ({ ...prev, [field]: publicUrl }));
-    setMsg("Image uploaded. Click Save to apply.");
+    const savedKb = (webpFile.size / 1024).toFixed(1);
+    setMsg(`Image uploaded as WebP (${savedKb} KB). Click Save to apply.`);
   }
 
   async function save(e: React.FormEvent) {

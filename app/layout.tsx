@@ -22,14 +22,14 @@ export const metadata = {
   openGraph: {
     title: "Sion Seoryu — Creator Universe",
     description: "A little universe, filled with stories and imagination.",
-    images: ["/images/banner.jpg"],
+    images: ["/images/banner.webp"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Sion Seoryu — Creator Universe",
     description: "A little universe, filled with stories and imagination.",
-    images: ["/images/banner.jpg"],
+    images: ["/images/banner.webp"],
   },
 };
 

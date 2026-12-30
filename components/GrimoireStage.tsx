@@ -27,7 +27,7 @@ export default function GrimoireStage({
   headline,
   bio,
   primaryButtonLabel,
-  characterImage = "/images/sion-full.png",
+  characterImage = "/images/sion-full.webp",
   socialLinks,
   profile,
 }: GrimoireStageProps) {
@@ -114,7 +114,7 @@ export default function GrimoireStage({
 
               <div className="book-portrait-frame">
                 <img
-                  src={profile.character_image_url || "/images/sion-lily.jpg"}
+                  src={profile.character_image_url || "/images/sion-lily.webp"}
                   alt="Sion Seoryu portrait with crimson lilies"
                 />
               </div>

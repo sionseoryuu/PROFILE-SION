@@ -16,8 +16,8 @@ export default function CinematicHero({
   headline,
   bio,
   primaryButtonLabel,
-  heroBackground = "/images/rpg-desk-banner.jpg",
-  characterImage = "/images/sion-hero.png",
+  heroBackground = "/images/rpg-desk-banner.webp",
+  characterImage = "/images/sion-hero.webp",
 }: CinematicHeroProps) {
   const [offsetY, setOffsetY] = useState(0);
 

@@ -13,7 +13,7 @@ export default function SupportPanel({ platforms }: { platforms: Item[] }) {
   return (
     <section id="support" className="support-chapter">
       <div className="support-bg-wrap" aria-hidden="true">
-        <img src="/images/fantasy-support-bg.jpg" alt="" className="support-bg-img" loading="lazy" />
+        <img src="/images/fantasy-support-bg.webp" alt="" className="support-bg-img" loading="lazy" />
         <div className="support-bg-overlay" />
       </div>
       <AmbientParticles />
@@ -29,7 +29,7 @@ export default function SupportPanel({ platforms }: { platforms: Item[] }) {
         <OrnamentalFrame className="support-panel">
           <div className="support-chibi-wrap">
             <img
-              src="/images/sion-full.png"
+              src="/images/sion-full.webp"
               alt="Little Sion"
               className="support-chibi"
               loading="lazy"

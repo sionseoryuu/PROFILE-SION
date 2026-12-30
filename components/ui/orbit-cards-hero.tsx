@@ -19,7 +19,7 @@ const DEFAULT_ORBIT_SOCIALS: OrbitSocialItem[] = [
 const ORBIT_CSS = `
 :where(.oh *){box-sizing:border-box;margin:0;padding:0}
 .oh{position:relative;width:100%;height:calc(920px * var(--oh-s,1) + 76px);min-height:540px;overflow:hidden;background:#17120F}
-.oh .oh-bg{position:absolute;inset:0;background:url(/images/rpg-desk-banner.jpg) center/cover no-repeat;opacity:.32;pointer-events:none;z-index:0}
+.oh .oh-bg{position:absolute;inset:0;background:url(/images/rpg-desk-banner.webp) center/cover no-repeat;opacity:.32;pointer-events:none;z-index:0}
 .oh .oh-vig{position:absolute;inset:0;background:radial-gradient(52% 52% at 50% 62%,rgba(195,162,116,.16) 0%,rgba(23,18,15,.65) 55%,rgba(23,18,15,.98) 100%),linear-gradient(180deg,rgba(23,18,15,.72) 0%,transparent 28%,rgba(23,18,15,.98) 100%);pointer-events:none;z-index:0}
 .oh .oh-stage{position:absolute;left:50%;top:76px;width:1440px;height:920px;transform:translateX(-50%) scale(var(--oh-s,1));transform-origin:50% 0;font-family:var(--f-sans),Inter,system-ui,sans-serif;color:#F0E5D5;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400;z-index:1}
 .oh a,.oh button{color:inherit;text-decoration:none}
@@ -136,9 +136,9 @@ const ORBIT_CSS = `
 `;
 
 const SION_AVATARS = [
-  "/images/sion-lily.jpg",
-  "/images/sion-full.png",
-  "/images/sion-portrait.jpg",
+  "/images/sion-lily.webp",
+  "/images/sion-full.webp",
+  "/images/sion-portrait.webp",
 ];
 
 function escapeHtml(value: string) {
@@ -220,7 +220,7 @@ export function OrbitHero({
   subtitle = "A little universe, where stories, creativity,\nand imagination come together.",
   primaryCta = "About Sion · Open Book",
   secondaryCta = "Connect & Socials ↓",
-  centerImage = "/images/sion-full.png",
+  centerImage = "/images/sion-full.webp",
   socialLinks = DEFAULT_ORBIT_SOCIALS,
   ringSeconds = 42,
   onPrimaryClick,

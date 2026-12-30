@@ -69,8 +69,8 @@ export default async function Home() {
           "A little universe, where stories, creativity, and imagination come together."
         }
         primaryButtonLabel={homeSettings.button || "About Sion · Open Book"}
-        heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.jpg"}
-        characterImage="/images/sion-full.png"
+        heroBackground={homeSettings.hero_bg || "/images/rpg-desk-banner.webp"}
+        characterImage="/images/sion-full.webp"
         socialLinks={orbitSocials}
         profile={content.about?.[0] ?? {}}
       />
@@ -96,7 +96,7 @@ export default async function Home() {
                   <div className="character-archive-grid">
                     <OrnamentalFrame className="character-portrait-frame">
                       <img
-                        src={profile?.character_image_url || "/images/sion-lily.jpg"}
+                        src={profile?.character_image_url || "/images/sion-lily.webp"}
                         alt="Portrait of Sion Seoryu with crimson lilies"
                         loading="lazy"
                       />

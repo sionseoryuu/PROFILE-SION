@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 
-const art = [["banner.jpg", "Official banner"], ["sion-lily.jpg", "Portrait with lilies"], ["sion-hero.png", "Full body"], ["sion-full.png", "Little Sion"], ["sion-portrait.jpg", "Cheerful Sion"]];
+const art = [["banner.webp", "Official banner"], ["sion-lily.webp", "Portrait with lilies"], ["sion-hero.webp", "Full body"], ["sion-full.webp", "Little Sion"], ["sion-portrait.webp", "Cheerful Sion"]];
 
 export default function Gallery() {
   const box = useRef<HTMLDialogElement>(null);

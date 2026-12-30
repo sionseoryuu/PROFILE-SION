@@ -17,7 +17,7 @@ export default function FantasyFooter({
     <footer className="fantasy-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img src="/images/logo.png" alt="Sion Seoryu" className="footer-logo" loading="lazy" />
+          <img src="/images/logo.webp" alt="Sion Seoryu" className="footer-logo" loading="lazy" />
           <p className="footer-statement">{statement}</p>
           <a href={`mailto:${contactEmail}`} className="footer-email">
             {contactEmail}

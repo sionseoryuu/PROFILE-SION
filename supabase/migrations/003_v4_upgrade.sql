@@ -70,10 +70,10 @@ end $$;
 -- 4. Seed official gallery items only if table is empty
 insert into gallery_items (title, category, description, image_url, alt_text, display_order, status)
 select * from (values
-  ('Official Banner', 'Official', 'The signature Sion Seoryu official banner artwork featuring crimson lilies and full-body portrait.', '/images/banner.jpg', 'Official Sion Seoryu banner with lilies', 1, 'published'),
-  ('Portrait with Lilies', 'Portrait', 'An atmospheric portrait of Sion framed by blooming crimson lilies.', '/images/sion-lily.jpg', 'Sion Seoryu portrait with crimson lilies', 2, 'published'),
-  ('Full Body', 'Official', 'Full-body official character design of Sion in classic brown vest and crisp white shirt.', '/images/sion-hero.png', 'Sion Seoryu full body official artwork', 3, 'published'),
-  ('Little Sion', 'Chibi', 'A playful miniature edition of Sion captured in chibi form.', '/images/sion-full.png', 'Little Sion chibi artwork', 4, 'published'),
-  ('Cheerful Sion', 'Chibi', 'A bright, expressive smile from Sion in casual jacket attire.', '/images/sion-portrait.jpg', 'Cheerful Sion portrait artwork', 5, 'published')
+  ('Official Banner', 'Official', 'The signature Sion Seoryu official banner artwork featuring crimson lilies and full-body portrait.', '/images/banner.webp', 'Official Sion Seoryu banner with lilies', 1, 'published'),
+  ('Portrait with Lilies', 'Portrait', 'An atmospheric portrait of Sion framed by blooming crimson lilies.', '/images/sion-lily.webp', 'Sion Seoryu portrait with crimson lilies', 2, 'published'),
+  ('Full Body', 'Official', 'Full-body official character design of Sion in classic brown vest and crisp white shirt.', '/images/sion-hero.webp', 'Sion Seoryu full body official artwork', 3, 'published'),
+  ('Little Sion', 'Chibi', 'A playful miniature edition of Sion captured in chibi form.', '/images/sion-full.webp', 'Little Sion chibi artwork', 4, 'published'),
+  ('Cheerful Sion', 'Chibi', 'A bright, expressive smile from Sion in casual jacket attire.', '/images/sion-portrait.webp', 'Cheerful Sion portrait artwork', 5, 'published')
 ) as v(title, category, description, image_url, alt_text, display_order, status)
 where not exists (select 1 from gallery_items limit 1);

@@ -4,13 +4,13 @@
 - **Framework**: Next.js `^15.5.0` (App Router), React `^19.1.0`, TypeScript `^5`, Tailwind CSS `^4`.
 - **Database & Auth**: Supabase (`@supabase/supabase-js`) with RLS policies (`001_init.sql`, `002_admin.sql`).
 - **Official Assets Preserved**:
-  - `banner.jpg` (1920×1080)
-  - `hero-bg.jpg` (1920×1080)
-  - `logo.png` (900×451 RGBA)
-  - `sion-hero.png` (326×1066 RGBA full body)
-  - `sion-full.png` (1219×1290 RGBA Little Sion chibi)
-  - `sion-lily.jpg` (768×1024 portrait with lilies)
-  - `sion-portrait.jpg` (1000×1096 cheerful Sion)
+  - `banner.webp` (1920×1080)
+  - `hero-bg.webp` (1920×1080)
+  - `logo.webp` (900×451 RGBA)
+  - `sion-hero.webp` (326×1066 RGBA full body)
+  - `sion-full.webp` (1219×1290 RGBA Little Sion chibi)
+  - `sion-lily.webp` (768×1024 portrait with lilies)
+  - `sion-portrait.webp` (1000×1096 cheerful Sion)
 - **Preserved Existing Links**:
   - TikTok: `https://www.tiktok.com/@sionseoryuu`
   - YouTube: `https://youtube.com/@sionseoryuu`
@@ -19,7 +19,7 @@
   - Email: `sionseoryu@gmail.com`
 
 ## 2. What Was Added / Upgraded in V4.0
-- **5-Layer Cinematic Hero (`components/CinematicHero.tsx`)**: New dark espresso sanctuary library background (`public/images/fantasy-hero-bg.jpg`) layered behind official `sion-hero.png` artwork with subtle scroll parallax, golden dust embers, ornamental corners, and oversized editorial serif typography exclusive to the hero.
+- **5-Layer Cinematic Hero (`components/CinematicHero.tsx`)**: New dark espresso sanctuary library background (`public/images/fantasy-hero-bg.webp`) layered behind official `sion-hero.webp` artwork with subtle scroll parallax, golden dust embers, ornamental corners, and oversized editorial serif typography exclusive to the hero.
 - **Reusable Component Library (`components/`)**:
   - `FantasyNavbar`, `FantasyFooter`, `CinematicHero`, `FantasySectionHeader`, `OrnamentalFrame`, `AmbientParticles`, `ArtworkGallery`, `ProductShowcase`, `SupportPanel`, `ScrollProgress`, `BackToTop`.
 - **Interactive Chapters**:
@@ -28,7 +28,7 @@
   - **Chapter 03 — Creative Archives**: Portfolio grid with polished empty state.
   - **Chapter 04 — Moments & Activities**: Vertical antique-gold timeline sorted newest first.
   - **Chapter 05 — Treasures of Sion**: Merchandise showcase preserving `Limited Edition Jacket` (`Rp 250.000`, `Preorder`) with `VIEW DETAILS` modal and external `ORDER NOW` link (no fake checkout).
-  - **Chapter 06 — Support The Journey**: Dedicated gothic sanctuary backdrop (`fantasy-support-bg.jpg`), ornamental frame, Little Sion chibi, preserving Sociabuzz plus configurable platforms.
+  - **Chapter 06 — Support The Journey**: Dedicated gothic sanctuary backdrop (`fantasy-support-bg.webp`), ornamental frame, Little Sion chibi, preserving Sociabuzz plus configurable platforms.
   - **Chapter 07 — Connect With Sion**: Interactive social cards + Email.
   - **Chapter 08 — Footer**: Logo, quick nav, social links, copyright, BackToTop, Admin link.
 - **Upgraded Admin Dashboard (`app/admin/page.tsx`)**: Overview KPI counts, Hero & Settings editor, Character profile, Gallery CRUD, Portfolio, Activities, Merchandise, Support Platforms, Social Links, and Section Order.
