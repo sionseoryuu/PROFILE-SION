@@ -14,6 +14,68 @@ export const sections = {
 
 export type Item = Record<string, any>;
 
+const KNOWN_WEBP_IMAGES = new Set([
+  "banner",
+  "fantasy-hero-bg",
+  "fantasy-support-bg",
+  "hero-bg",
+  "logo",
+  "rpg-desk-banner",
+  "rpg-journal-bg",
+  "sion-chibi-closeup",
+  "sion-full",
+  "sion-hero",
+  "sion-lily",
+  "sion-portrait",
+]);
+
+/**
+ * Normalizes legacy local `/images/*.png|jpg|jpeg` paths to `.webp`
+ * when a matching `.webp` asset exists in `public/images/`.
+ * External URLs (e.g. Supabase Storage) are returned unchanged.
+ */
+export function normalizeImageUrl(u?: string | null): string | undefined {
+  if (!u || typeof u !== "string") return undefined;
+  const trimmed = u.trim();
+  if (!trimmed) return undefined;
+  const match = trimmed.match(/^(\/images\/)([^/?#]+)\.(png|jpe?g)([?#].*)?$/i);
+  if (match) {
+    const [, prefix, baseName, , suffix = ""] = match;
+    if (KNOWN_WEBP_IMAGES.has(baseName.toLowerCase())) {
+      return `${prefix}${baseName.toLowerCase()}.webp${suffix}`;
+    }
+  }
+  return trimmed;
+}
+
+function normalizeRowImages(table: string, row: Item): Item {
+  const next: Item = { ...row };
+  if (typeof next.image_url === "string") {
+    next.image_url = normalizeImageUrl(next.image_url) ?? next.image_url;
+  }
+  if (typeof next.cover_image === "string") {
+    next.cover_image = normalizeImageUrl(next.cover_image) ?? next.cover_image;
+  }
+  if (typeof next.character_image_url === "string") {
+    next.character_image_url = normalizeImageUrl(next.character_image_url) ?? next.character_image_url;
+  }
+  if (
+    table === "site_settings" &&
+    next.setting_key === "home" &&
+    next.setting_value &&
+    typeof next.setting_value === "object"
+  ) {
+    const val = next.setting_value as Record<string, any>;
+    if (typeof val.hero_bg === "string") {
+      next.setting_value = {
+        ...val,
+        hero_bg: normalizeImageUrl(val.hero_bg) ?? val.hero_bg,
+      };
+    }
+  }
+  return next;
+}
+
 export const socials: Item[] = [
   { id: "tt", platform: "TikTok", username: "@sionseoryuu", external_url: "https://www.tiktok.com/@sionseoryuu", is_active: true, display_order: 1 },
   { id: "yt", platform: "YouTube", username: "@sionseoryuu", external_url: "https://youtube.com/@sionseoryuu", is_active: true, display_order: 2 },
@@ -130,7 +192,7 @@ export async function list(table: string): Promise<{ items: Item[]; note?: strin
     if (data.length === 0 && fallback[table]) {
       return { items: fallback[table] };
     }
-    return { items: data as Item[] };
+    return { items: (data as Item[]).map((row) => normalizeRowImages(table, row)) };
   } catch {
     return { items: fallback[table] ?? [], note: "Konten belum bisa dimuat." };
   }

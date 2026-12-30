@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
-import type { Item } from "@/lib/content";
+import { normalizeImageUrl, type Item } from "@/lib/content";
 
 export default function ArtworkGallery({ items }: { items: Item[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -9,17 +9,26 @@ export default function ArtworkGallery({ items }: { items: Item[] }) {
   const touchStartX = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const images = useMemo(
+  const normalizedItems = useMemo(
     () =>
       items.map((art) => ({
-        src: String(art.image_url),
-        alt: String(art.alt_text ?? art.title ?? "Sion Seoryu artwork"),
+        ...art,
+        image_url: normalizeImageUrl(art.image_url) ?? String(art.image_url ?? ""),
       })),
     [items]
   );
 
-  const total = items.length;
-  const current = items[activeIndex];
+  const images = useMemo(
+    () =>
+      normalizedItems.map((art) => ({
+        src: String(art.image_url),
+        alt: String(art.alt_text ?? art.title ?? "Sion Seoryu artwork"),
+      })),
+    [normalizedItems]
+  );
+
+  const total = normalizedItems.length;
+  const current = normalizedItems[activeIndex];
 
   const step = (delta: number) => {
     if (total === 0) return;
@@ -95,6 +104,15 @@ export default function ArtworkGallery({ items }: { items: Item[] }) {
                 className="morph-next"
                 src={current.image_url}
                 alt={current.alt_text ?? current.title ?? "Artwork"}
+                onError={(e) => {
+                  const im = e.currentTarget;
+                  if (im.dataset.webpRetried) return;
+                  const match = (im.getAttribute("src") ?? "").match(/^(\/images\/[^/?#]+)\.(png|jpe?g)([?#].*)?$/i);
+                  if (match) {
+                    im.dataset.webpRetried = "1";
+                    im.src = `${match[1].toLowerCase()}.webp${match[3] ?? ""}`;
+                  }
+                }}
               />
             </div>
             <div className="lightbox-meta">
